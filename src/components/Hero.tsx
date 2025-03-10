@@ -2,7 +2,7 @@
 import React from "react";
 import AnimatedText from "./AnimatedText";
 import AppearingComponent from "./AppearingComponent";
-import BlurImage from "./BlurImage";
+import RandomProfilePicture from "./RandomProfilePicture";
 
 const Hero: React.FC = () => {
   return (
@@ -59,10 +59,9 @@ const Hero: React.FC = () => {
             className="relative flex justify-center lg:justify-end"
           >
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border border-border shadow-lg">
-              <BlurImage
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+              <RandomProfilePicture 
                 alt="Pablo Mogollón"
-                className="w-full h-full object-cover"
+                interval={7000} // Change image every 7 seconds
               />
             </div>
             <div className="absolute -bottom-6 -right-6 w-64 h-64 sm:w-80 sm:h-80 border border-primary/20 rounded-2xl" />
