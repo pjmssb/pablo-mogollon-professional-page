@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
+import ContentCard from "@/components/ContentCard";
 
 const Index: React.FC = () => {
   useEffect(() => {
@@ -13,10 +14,23 @@ const Index: React.FC = () => {
 
   return (
     <PageLayout>
-      <Hero />
-      <Experience />
-      <Skills />
-      <Contact />
+      <div className="container mx-auto px-4 py-8">
+        <ContentCard className="mb-12">
+          <Hero />
+        </ContentCard>
+        
+        <ContentCard className="mb-12">
+          <Experience />
+        </ContentCard>
+        
+        <ContentCard className="mb-12">
+          <Skills />
+        </ContentCard>
+        
+        <ContentCard className="mb-12">
+          <Contact />
+        </ContentCard>
+      </div>
     </PageLayout>
   );
 };
