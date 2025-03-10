@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -40,43 +41,49 @@ const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium transition-all duration-200 ease-apple hover:text-primary"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
+        <div className="flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-sm font-medium transition-all duration-200 ease-apple hover:text-primary"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
 
         {/* Mobile Navigation Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Toggle menu"
-        >
-          <span
-            className={cn(
-              "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
-              mobileMenuOpen ? "rotate-45 translate-y-2" : ""
-            )}
-          />
-          <span
-            className={cn(
-              "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
-              mobileMenuOpen ? "opacity-0" : "opacity-100"
-            )}
-          />
-          <span
-            className={cn(
-              "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
-              mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
-            )}
-          />
-        </button>
+        <div className="flex items-center md:hidden gap-4">
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex flex-col gap-1.5 p-2"
+            aria-label="Toggle menu"
+          >
+            <span
+              className={cn(
+                "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
+                mobileMenuOpen ? "rotate-45 translate-y-2" : ""
+              )}
+            />
+            <span
+              className={cn(
+                "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
+                mobileMenuOpen ? "opacity-0" : "opacity-100"
+              )}
+            />
+            <span
+              className={cn(
+                "w-6 h-0.5 bg-current transition-all duration-300 ease-apple",
+                mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+              )}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
