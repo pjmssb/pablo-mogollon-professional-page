@@ -1,11 +1,13 @@
-
 import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "./ThemeToggle";
+import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "@/context/LanguageContext";
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,10 +19,10 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Contact", href: "#contact" },
+    { name: t('nav.about'), href: "#about" },
+    { name: t('nav.experience'), href: "#experience" },
+    { name: t('nav.skills'), href: "#skills" },
+    { name: t('nav.contact'), href: "#contact" },
   ];
 
   return (
@@ -41,7 +43,7 @@ const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-4">
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
@@ -53,6 +55,7 @@ const Navbar: React.FC = () => {
               </a>
             ))}
           </nav>
+          <LanguageSelector />
           <ThemeToggle />
         </div>
 
