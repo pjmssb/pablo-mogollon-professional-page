@@ -1,7 +1,7 @@
 
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
-import { Mail, MapPin, Phone, Linkedin, Github, Twitter } from "lucide-react";
+import { Mail, MapPin, Linkedin, Github, Twitter, Facebook, Youtube } from "lucide-react";
 
 const Contact: React.FC = () => {
   return (
@@ -33,17 +33,7 @@ const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium">pablo@example.com</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
-                    <Phone className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Phone</p>
-                    <p className="font-medium">+34 123 456 789</p>
+                    <p className="font-medium">cto@pablomogollon.tech</p>
                   </div>
                 </div>
 
@@ -53,37 +43,58 @@ const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Location</p>
-                    <p className="font-medium">Madrid, Spain</p>
+                    <p className="font-medium">Braga, Portugal</p>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8">
                 <h4 className="font-medium mb-4">Connect with me</h4>
-                <div className="flex space-x-4">
+                <div className="flex flex-wrap gap-4">
                   <a 
-                    href="https://linkedin.com" 
+                    href="https://www.linkedin.com/in/pablomogollon/" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    aria-label="LinkedIn"
                   >
                     <Linkedin className="w-5 h-5" />
                   </a>
                   <a 
-                    href="https://github.com" 
+                    href="https://github.com/pjmssb" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    aria-label="GitHub"
                   >
                     <Github className="w-5 h-5" />
                   </a>
                   <a 
-                    href="https://twitter.com" 
+                    href="https://x.com/pjmssb" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    aria-label="X (Twitter)"
                   >
                     <Twitter className="w-5 h-5" />
+                  </a>
+                  <a 
+                    href="https://www.facebook.com/profile.php?id=61572886453330" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="w-5 h-5" />
+                  </a>
+                  <a 
+                    href="https://studio.youtube.com/channel/UCb1fx6UaF00Kk3igynmaNFg/videos/upload" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    aria-label="YouTube"
+                  >
+                    <Youtube className="w-5 h-5" />
                   </a>
                 </div>
               </div>
