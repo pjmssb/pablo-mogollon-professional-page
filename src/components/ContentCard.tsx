@@ -10,8 +10,8 @@ interface ContentCardProps {
 const ContentCard: React.FC<ContentCardProps> = ({ children, className }) => {
   return (
     <div className={cn(
-      "bg-card text-card-foreground rounded-lg border border-border shadow p-6",
-      "dark:bg-card dark:text-card-foreground dark:border-border",
+      "bg-card/80 text-card-foreground rounded-lg border border-border shadow p-6 backdrop-blur-sm",
+      "dark:bg-card/70 dark:text-card-foreground dark:border-border",
       className
     )}>
       {children}

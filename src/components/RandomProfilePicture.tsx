@@ -34,7 +34,7 @@ const RandomProfilePicture: React.FC<RandomProfilePictureProps> = ({
       setTimeout(() => {
         setCurrentImageIndex((prev) => (prev + 1) % profileImages.length);
         setIsTransitioning(false);
-      }, 400); // This should match the transition duration
+      }, 800); // Increased from 400ms to 800ms for a slower transition
       
     }, interval);
 
@@ -47,7 +47,7 @@ const RandomProfilePicture: React.FC<RandomProfilePictureProps> = ({
         src={profileImages[currentImageIndex]}
         alt={alt}
         className={cn(
-          "w-full h-full object-cover transition-opacity duration-400",
+          "w-full h-full object-cover transition-opacity duration-800", // Increased from duration-400 to duration-800
           isTransitioning ? "opacity-0" : "opacity-100"
         )}
       />
