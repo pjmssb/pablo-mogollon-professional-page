@@ -6,6 +6,7 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import ContentCard from "@/components/ContentCard";
+import FractionalCTO from "@/components/FractionalCTO";
 
 const Index: React.FC = () => {
   useEffect(() => {
@@ -25,6 +26,10 @@ const Index: React.FC = () => {
         
         <ContentCard className="mb-12">
           <Skills />
+        </ContentCard>
+        
+        <ContentCard className="mb-12">
+          <FractionalCTO />
         </ContentCard>
         
         <ContentCard className="mb-12">

@@ -1,10 +1,10 @@
-
 type Translation = {
   nav: {
     about: string;
     experience: string;
     skills: string;
     contact: string;
+    fcto: string;
   };
   hero: {
     role: string;
@@ -34,6 +34,28 @@ type Translation = {
       description: string;
     };
   };
+  fcto: {
+    title: string;
+    description: string;
+    what: {
+      title: string;
+      description: string;
+    };
+    why: {
+      title: string;
+    };
+    image: {
+      alt: string;
+    };
+    benefits: {
+      expertise: string;
+      scalable: string;
+      choices: string;
+      transformation: string;
+      strategy: string;
+      leadership: string;
+    };
+  };
   contact: {
     title: string;
     subtitle: string;
@@ -50,6 +72,7 @@ export const translations: Record<string, Translation> = {
       experience: "Experience",
       skills: "Skills",
       contact: "Contact",
+      fcto: "fCTO",
     },
     hero: {
       role: "Chief Technology Officer",
@@ -79,6 +102,28 @@ export const translations: Record<string, Translation> = {
         description: "Translating business requirements into technical specifications while ensuring product-market fit. Skilled in feature prioritization, roadmap planning, and bridging communication between technical teams and stakeholders to deliver high-quality products that meet user needs.",
       },
     },
+    fcto: {
+      title: "Tailor-made technology leadership",
+      description: "In today's digital world, technology is a critical component to the success of any business. However, for emerging start-ups and SMEs, hiring a full-time Chief Technology Officer (CTO) can be a significant financial challenge. This is where the Fractional CTO concept comes in.",
+      what: {
+        title: "What exactly is a Fractional CTO?",
+        description: "A Fractional CTO (Fractional Chief Technology Officer) is an experienced technology professional who offers their services and expertise on a part-time basis, depending on the specific needs of your business. They act as a strategic partner, providing technology leadership without the financial commitment of a full-time employee.",
+      },
+      why: {
+        title: "Why does your startup or SMB need a Fractional CTO?",
+      },
+      image: {
+        alt: "Roles and Benefits of a Fractional CTO.",
+      },
+      benefits: {
+        expertise: "Executive level expertise at an affordable cost: Gain access to a professional with years of technology leadership experience without the cost of a full-time executive salary, reducing your costs by up to 70%.",
+        scalable: "Scalable to your needs: Customise hours and services to meet your specific business needs. More commitment during critical projects, less when operations are stable.",
+        choices: "Make the right technology choices: Avoid costly mistakes in technology and vendor selection. A Fractional CTO will help you choose the solutions that truly align with your goals.",
+        transformation: "Accelerate your digital transformation: Implement new technologies and digital processes with expert guidance, reducing time to adoption and minimising disruption.",
+        strategy: "Business-aligned technology strategy: Develop a technology roadmap that meets your business goals and fits your budget, prioritising investments for the greatest impact.",
+        leadership: "Technical Team Building and Leadership: Get help hiring, training and managing your internal technical team, laying the foundation for sustainable growth.",
+      },
+    },
     contact: {
       title: "Get in Touch",
       subtitle: "Interested in working together? Feel free to reach out.",
@@ -93,6 +138,7 @@ export const translations: Record<string, Translation> = {
       experience: "Experiencia",
       skills: "Habilidades",
       contact: "Contacto",
+      fcto: "CTO Fraccional",
     },
     hero: {
       role: "Director de Tecnología",
@@ -122,6 +168,28 @@ export const translations: Record<string, Translation> = {
         description: "Traducción de requisitos empresariales en especificaciones técnicas garantizando el ajuste producto-mercado. Capacitado en priorización de funcionalidades, planificación de hojas de ruta y comunicación entre equipos técnicos y stakeholders para entregar productos de alta calidad que satisfagan las necesidades de los usuarios.",
       },
     },
+    fcto: {
+      title: "Liderazgo tecnológico a medida",
+      description: "En el mundo digital actual, la tecnología es un componente crítico para el éxito de cualquier negocio. Sin embargo, para las startups emergentes y las PYMES, contratar un Director de Tecnología (CTO) a tiempo completo puede ser un desafío financiero significativo. Aquí es donde entra el concepto de CTO Fraccional.",
+      what: {
+        title: "¿Qué es exactamente un CTO Fraccional?",
+        description: "Un CTO Fraccional (Director de Tecnología Fraccional) es un profesional tecnológico experimentado que ofrece sus servicios y experiencia a tiempo parcial, según las necesidades específicas de tu negocio. Actúan como un socio estratégico, proporcionando liderazgo tecnológico sin el compromiso financiero de un empleado a tiempo completo.",
+      },
+      why: {
+        title: "¿Por qué tu startup o PYME necesita un CTO Fraccional?",
+      },
+      image: {
+        alt: "Roles y Beneficios de un CTO Fraccional.",
+      },
+      benefits: {
+        expertise: "Experiencia a nivel ejecutivo a un costo asequible: Obtén acceso a un profesional con años de experiencia en liderazgo tecnológico sin el costo de un salario ejecutivo a tiempo completo, reduciendo tus costos hasta en un 70%.",
+        scalable: "Escalable según tus necesidades: Personaliza horas y servicios para satisfacer las necesidades específicas de tu negocio. Más dedicación durante proyectos críticos, menos cuando las operaciones son estables.",
+        choices: "Toma las decisiones tecnológicas correctas: Evita errores costosos en la selección de tecnología y proveedores. Un CTO Fraccional te ayudará a elegir las soluciones que realmente se alinean con tus objetivos.",
+        transformation: "Acelera tu transformación digital: Implementa nuevas tecnologías y procesos digitales con orientación experta, reduciendo el tiempo de adopción y minimizando la interrupción.",
+        strategy: "Estrategia tecnológica alineada con el negocio: Desarrolla una hoja de ruta tecnológica que cumpla con los objetivos de tu negocio y se ajuste a tu presupuesto, priorizando inversiones para el mayor impacto.",
+        leadership: "Construcción y Liderazgo de Equipos Técnicos: Obtén ayuda para contratar, formar y gestionar tu equipo técnico interno, sentando las bases para un crecimiento sostenible.",
+      },
+    },
     contact: {
       title: "Contacto",
       subtitle: "¿Interesado en trabajar juntos? No dudes en contactarme.",
@@ -136,6 +204,7 @@ export const translations: Record<string, Translation> = {
       experience: "Experiência",
       skills: "Competências",
       contact: "Contacto",
+      fcto: "CTO Fracionário",
     },
     hero: {
       role: "Diretor de Tecnologia",
@@ -163,6 +232,28 @@ export const translations: Record<string, Translation> = {
       product: {
         title: "Produto",
         description: "Tradução de requisitos de negócio em especificações técnicas garantindo o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
+      },
+    },
+    fcto: {
+      title: "Liderança tecnológica à medida",
+      description: "No mundo digital de hoje, a tecnologia é um componente crítico para o sucesso de qualquer negócio. No entanto, para startups emergentes e PMEs, contratar um Diretor de Tecnologia (CTO) a tempo inteiro pode ser um desafio financeiro significativo. É aqui que entra o conceito de CTO Fracionário.",
+      what: {
+        title: "O que é exatamente um CTO Fracionário?",
+        description: "Um CTO Fracionário (Diretor de Tecnologia Fracionário) é um profissional de tecnologia experiente que oferece os seus serviços e experiência em tempo parcial, dependendo das necessidades específicas do seu negócio. Atuam como um parceiro estratégico, proporcionando liderança tecnológica sem o compromisso financeiro de um funcionário a tempo inteiro.",
+      },
+      why: {
+        title: "Por que a sua startup ou PME precisa de um CTO Fracionário?",
+      },
+      image: {
+        alt: "Funções e Benefícios de um CTO Fracionário.",
+      },
+      benefits: {
+        expertise: "Experiência de nível executivo a um custo acessível: Tenha acesso a um profissional com anos de experiência em liderança tecnológica sem o custo de um salário executivo a tempo inteiro, reduzindo os seus custos em até 70%.",
+        scalable: "Escalável às suas necessidades: Personalize horas e serviços para atender às necessidades específicas do seu negócio. Mais dedicação durante projetos críticos, menos quando as operações estão estáveis.",
+        choices: "Tome as decisões tecnológicas certas: Evite erros dispendiosos na seleção de tecnologia e fornecedores. Um CTO Fracionário ajudará a escolher as soluções que realmente se alinham com os seus objetivos.",
+        transformation: "Acelere a sua transformação digital: Implemente novas tecnologias e processos digitais com orientação especializada, reduzindo o tempo de adoção e minimizando a interrupção.",
+        strategy: "Estratégia tecnológica alinhada com o negócio: Desenvolva um roteiro tecnológico que atenda aos objetivos do seu negócio e se adeque ao seu orçamento, priorizando investimentos para o maior impacto.",
+        leadership: "Construção e Liderança de Equipas Técnicas: Obtenha ajuda para contratar, formar e gerir a sua equipa técnica interna, estabelecendo as bases para um crescimento sustentável.",
       },
     },
     contact: {
