@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
   const { t } = useLanguage();
   
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
@@ -46,7 +46,7 @@ const Hero: React.FC = () => {
                   {t('hero.getInTouch')}
                 </a>
                 <a
-                  href="#about"
+                  href="#experience"
                   className="inline-flex items-center justify-center h-11 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium hover:bg-secondary/80 transition-colors"
                 >
                   {t('hero.learnMore')}

@@ -16,23 +16,23 @@ const Index: React.FC = () => {
   return (
     <PageLayout>
       <div className="container mx-auto px-4 py-8">
-        <ContentCard className="mb-12">
+        <ContentCard className="mb-12" id="about">
           <Hero />
         </ContentCard>
         
-        <ContentCard className="mb-12">
+        <ContentCard className="mb-12" id="experience">
           <Experience />
         </ContentCard>
         
-        <ContentCard className="mb-12">
+        <ContentCard className="mb-12" id="skills">
           <Skills />
         </ContentCard>
         
-        <ContentCard className="mb-12">
+        <ContentCard className="mb-12" id="fcto">
           <FractionalCTO />
         </ContentCard>
         
-        <ContentCard className="mb-12">
+        <ContentCard className="mb-12" id="contact">
           <Contact />
         </ContentCard>
       </div>
