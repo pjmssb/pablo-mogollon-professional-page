@@ -1,3 +1,4 @@
+
 type Translation = {
   nav: {
     about: string;
@@ -75,7 +76,7 @@ export const translations: Record<string, Translation> = {
       fcto: "fCTO",
     },
     hero: {
-      role: "Chief Technology Officer",
+      role: "Fractional Chief Technology Officer -fCTO",
       description: "Spanish technology leader with expertise in building innovative solutions and leading engineering teams to success.",
       getInTouch: "Get in Touch",
       learnMore: "Learn More",
@@ -141,7 +142,7 @@ export const translations: Record<string, Translation> = {
       fcto: "CTO Fraccional",
     },
     hero: {
-      role: "Director de Tecnología",
+      role: "Director de Tecnología Fraccional -fCTO",
       description: "Líder tecnológico español con experiencia en la construcción de soluciones innovadoras y en la dirección de equipos de ingeniería hacia el éxito.",
       getInTouch: "Contactar",
       learnMore: "Saber más",
@@ -207,7 +208,7 @@ export const translations: Record<string, Translation> = {
       fcto: "CTO Fracionário",
     },
     hero: {
-      role: "Diretor de Tecnologia",
+      role: "Diretor de Tecnologia Fracionário -fCTO",
       description: "Líder tecnológico espanhol com experiência na construção de soluções inovadoras e na liderança de equipas de engenharia para o sucesso.",
       getInTouch: "Contactar",
       learnMore: "Saber mais",

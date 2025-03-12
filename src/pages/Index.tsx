@@ -10,7 +10,7 @@ import FractionalCTO from "@/components/FractionalCTO";
 
 const Index: React.FC = () => {
   useEffect(() => {
-    document.title = "Pablo Mogollón | Chief Technology Officer";
+    document.title = "Pablo Mogollón | Fractional Chief Technology Officer";
   }, []);
 
   return (
