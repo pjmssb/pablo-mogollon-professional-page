@@ -4,7 +4,7 @@ import { useTheme } from "next-themes";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import ContentCard from "./ContentCard";
-import { useMobile } from "@/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 import AnimatedText from "./AnimatedText";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,7 +12,7 @@ import { useLanguage } from "@/context/LanguageContext";
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const isMobile = useMobile();
+  const isMobile = useIsMobile();
   const { t } = useLanguage();
 
   // Handle scroll events
