@@ -3,8 +3,11 @@ import React from "react";
 import AnimatedText from "./AnimatedText";
 import AppearingComponent from "./AppearingComponent";
 import RandomProfilePicture from "./RandomProfilePicture";
+import { useLanguage } from "@/context/LanguageContext";
 
 const Hero: React.FC = () => {
+  const { t } = useLanguage();
+  
   return (
     <section className="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
       {/* Background elements */}
@@ -18,7 +21,7 @@ const Hero: React.FC = () => {
           <div className="space-y-6 text-center lg:text-left">
             <AppearingComponent animation="fade-in-up" delay={100}>
               <span className="inline-block px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full mb-2">
-                Chief Technology Officer
+                {t('hero.role')}
               </span>
             </AppearingComponent>
             
@@ -30,8 +33,7 @@ const Hero: React.FC = () => {
             
             <AppearingComponent animation="fade-in-up" delay={300}>
               <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
-                Spanish technology leader with expertise in building innovative solutions
-                and leading engineering teams to success.
+                {t('hero.description')}
               </p>
             </AppearingComponent>
             
@@ -41,13 +43,13 @@ const Hero: React.FC = () => {
                   href="#contact"
                   className="inline-flex items-center justify-center h-11 px-6 py-3 rounded-full bg-primary text-white font-medium shadow-sm hover:bg-primary/90 transition-colors"
                 >
-                  Get in Touch
+                  {t('hero.getInTouch')}
                 </a>
                 <a
                   href="#about"
                   className="inline-flex items-center justify-center h-11 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-medium hover:bg-secondary/80 transition-colors"
                 >
-                  Learn More
+                  {t('hero.learnMore')}
                 </a>
               </div>
             </AppearingComponent>

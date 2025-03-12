@@ -2,21 +2,24 @@
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
 import { Mail, MapPin, Linkedin, Github, Twitter, Facebook, Youtube } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const Contact: React.FC = () => {
+  const { t } = useLanguage();
+  
   return (
     <section id="contact" className="py-20 bg-secondary/30">
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
         <div className="max-w-3xl mx-auto mb-16 text-center">
           <AppearingComponent animation="fade-in-up">
             <span className="inline-block px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full mb-3">
-              Get in Touch
+              {t('contact.title')}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-              Contact Information
+              {t('contact.title')}
             </h2>
             <p className="text-muted-foreground text-lg">
-              Interested in working together? Feel free to reach out.
+              {t('contact.subtitle')}
             </p>
           </AppearingComponent>
         </div>
@@ -32,7 +35,7 @@ const Contact: React.FC = () => {
                     <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Email</p>
+                    <p className="text-sm text-muted-foreground">{t('contact.email')}</p>
                     <p className="font-medium">cto@pablomogollon.tech</p>
                   </div>
                 </div>
@@ -42,14 +45,14 @@ const Contact: React.FC = () => {
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Location</p>
+                    <p className="text-sm text-muted-foreground">{t('contact.location')}</p>
                     <p className="font-medium">Braga, Portugal</p>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8">
-                <h4 className="font-medium mb-4">Connect with me</h4>
+                <h4 className="font-medium mb-4">{t('contact.connect')}</h4>
                 <div className="flex flex-wrap gap-4">
                   <a 
                     href="https://www.linkedin.com/in/pablomogollon/" 

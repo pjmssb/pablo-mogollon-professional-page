@@ -2,6 +2,7 @@
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
 import AnimatedText from "./AnimatedText";
+import { useLanguage } from "@/context/LanguageContext";
 
 const experiences = [
   {
@@ -35,19 +36,21 @@ const experiences = [
 ];
 
 const Experience: React.FC = () => {
+  const { t } = useLanguage();
+  
   return (
     <section id="experience" className="py-20 bg-secondary/30">
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
         <div className="max-w-3xl mx-auto mb-16 text-center">
           <AppearingComponent animation="fade-in-up">
             <span className="inline-block px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full mb-3">
-              Career Path
+              {t('experience.title')}
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-              Professional Experience
+              {t('experience.sectionTitle')}
             </h2>
             <p className="text-muted-foreground text-lg">
-              A timeline of my professional journey and key career milestones.
+              {t('experience.subtitle')}
             </p>
           </AppearingComponent>
         </div>
