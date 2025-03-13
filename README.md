@@ -1,8 +1,32 @@
+
 # Welcome to your Lovable project
 
 ## Project info
 
 **URL**: https://lovable.dev/projects/74e5f6d8-3ccc-417f-bdb5-a1c0cddfe917
+
+## Project Structure and Assets
+
+### Assets Organization
+- `public/` - Contains static assets that can be directly accessed:
+  - Place images in `public/images/`
+  - Place documents (PDFs, etc) in `public/documents/`
+  - Place other media files in `public/media/`
+
+### Content and Localization
+- Translations are managed in `src/utils/translations.ts`
+- To update content in multiple languages:
+  1. Add new translation keys to each language object in the translations file
+  2. Use the `t()` function from the `useLanguage` hook to display translated content
+  3. Example: `const { t } = useLanguage(); <p>{t('projects.title')}</p>`
+
+### Components Structure
+- `src/components/` - Contains reusable UI components
+- `src/layout/` - Contains layout components like PageLayout
+- `src/pages/` - Contains page components
+- `src/hooks/` - Contains custom React hooks
+- `src/context/` - Contains React context providers
+- `src/utils/` - Contains utility functions and data
 
 ## How can I edit this code?
 
