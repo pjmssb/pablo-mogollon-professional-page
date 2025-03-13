@@ -42,11 +42,13 @@ const Navbar: React.FC = () => {
       }`}
     >
       <ContentCard className="container mx-auto px-4 flex justify-between items-center">
-        <AnimatedText
-          text="Pablo Mogollón"
-          className="text-lg sm:text-xl font-bold"
-          delay={100}
-        />
+        <a href="#hero" className="flex items-center">
+          <img 
+            src="/PM-CTO_azul.png" 
+            alt="Pablo Mogollón Logo" 
+            className="h-8 w-auto"
+          />
+        </a>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-1">
