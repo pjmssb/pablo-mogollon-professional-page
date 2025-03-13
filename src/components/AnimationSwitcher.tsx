@@ -1,15 +1,14 @@
 
 import React from 'react';
 import { useAnimation } from '@/context/AnimationContext';
-import { Button } from '@/components/ui/button';
-import { Paintbrush, Grid3X3, RotateCcw } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Paintbrush, Grid3X3, RotateCcw, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const AnimationSwitcher: React.FC = () => {
   const { animationType, setAnimationType } = useAnimation();
@@ -18,44 +17,46 @@ const AnimationSwitcher: React.FC = () => {
   const animations = [
     { 
       type: "maze", 
-      icon: <Grid3X3 size={16} />,
+      icon: <Grid3X3 size={16} className="mr-2" />,
       label: t('animations.maze') 
     },
     { 
       type: "attractingSpheres", 
-      icon: <Paintbrush size={16} />,
+      icon: <Paintbrush size={16} className="mr-2" />,
       label: t('animations.attractingSpheres') 
     },
     { 
       type: "gravitySphere", 
-      icon: <RotateCcw size={16} />,
+      icon: <RotateCcw size={16} className="mr-2" />,
       label: t('animations.gravitySphere') 
     }
   ];
 
+  // Find current animation for display
+  const currentAnimation = animations.find(anim => anim.type === animationType);
+
   return (
-    <TooltipProvider>
-      <div className="flex space-x-1">
+    <DropdownMenu>
+      <DropdownMenuTrigger className="flex items-center justify-between px-3 py-2 text-sm font-medium rounded-md hover:bg-primary/10 hover:text-primary transition-colors">
+        <span className="flex items-center">
+          {currentAnimation?.icon}
+          <span className="hidden md:inline mr-1">{t('nav.animation')}</span>
+        </span>
+        <ChevronDown size={14} className="ml-1" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
         {animations.map((animation) => (
-          <Tooltip key={animation.type}>
-            <TooltipTrigger asChild>
-              <Button
-                variant={animationType === animation.type ? "default" : "outline"}
-                size="icon"
-                className="w-8 h-8"
-                onClick={() => setAnimationType(animation.type as any)}
-                aria-label={animation.label}
-              >
-                {animation.icon}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{animation.label}</p>
-            </TooltipContent>
-          </Tooltip>
+          <DropdownMenuItem
+            key={animation.type}
+            onClick={() => setAnimationType(animation.type as any)}
+            className="flex items-center cursor-pointer"
+          >
+            {animation.icon}
+            <span>{animation.label}</span>
+          </DropdownMenuItem>
         ))}
-      </div>
-    </TooltipProvider>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 
