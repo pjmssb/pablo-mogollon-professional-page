@@ -8,6 +8,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import AnimatedText from "./AnimatedText";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/context/LanguageContext";
+import AnimationSwitcher from "./AnimationSwitcher";
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,6 +30,7 @@ const Navbar: React.FC = () => {
     { href: "#hero", label: t('nav.about') },
     { href: "#experience", label: t('nav.experience') },
     { href: "#skills", label: t('nav.skills') },
+    { href: "#projects", label: t('nav.projects') },
     { href: "#fcto", label: t('nav.fcto') },
     { href: "#contact", label: t('nav.contact') },
   ];
@@ -58,6 +60,7 @@ const Navbar: React.FC = () => {
             </a>
           ))}
           <div className="ml-4 flex items-center space-x-2">
+            <AnimationSwitcher />
             <LanguageSelector />
             <ThemeToggle />
           </div>
@@ -65,6 +68,7 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Button */}
         <div className="flex items-center md:hidden space-x-2">
+          <AnimationSwitcher />
           <LanguageSelector />
           <ThemeToggle />
           <button

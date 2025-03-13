@@ -1,4 +1,3 @@
-
 type Translation = {
   nav: {
     about: string;
@@ -6,6 +5,7 @@ type Translation = {
     skills: string;
     contact: string;
     fcto: string;
+    projects: string;
   };
   hero: {
     role: string;
@@ -31,6 +31,27 @@ type Translation = {
       description: string;
     };
     product: {
+      title: string;
+      description: string;
+    };
+  };
+  projects: {
+    badge: string;
+    title: string;
+    description: string;
+    placeholder1: {
+      title: string;
+      description: string;
+    };
+    placeholder2: {
+      title: string;
+      description: string;
+    };
+    placeholder3: {
+      title: string;
+      description: string;
+    };
+    placeholder4: {
       title: string;
       description: string;
     };
@@ -64,6 +85,11 @@ type Translation = {
     location: string;
     connect: string;
   };
+  animations: {
+    maze: string;
+    attractingSpheres: string;
+    gravitySphere: string;
+  };
 };
 
 export const translations: Record<string, Translation> = {
@@ -74,6 +100,7 @@ export const translations: Record<string, Translation> = {
       skills: "Skills",
       contact: "Contact",
       fcto: "fCTO",
+      projects: "Projects",
     },
     hero: {
       role: "Fractional Chief Technology Officer -fCTO",
@@ -101,6 +128,27 @@ export const translations: Record<string, Translation> = {
       product: {
         title: "Product",
         description: "Translating business requirements into technical specifications while ensuring product-market fit. Skilled in feature prioritization, roadmap planning, and bridging communication between technical teams and stakeholders to deliver high-quality products that meet user needs.",
+      },
+    },
+    projects: {
+      badge: "Portfolio",
+      title: "Projects",
+      description: "Here I'll be adding links to experiments and proof of concept projects I work to understand technologies and their implementation.",
+      placeholder1: {
+        title: "AI Prototype",
+        description: "Experimenting with natural language processing and machine learning",
+      },
+      placeholder2: {
+        title: "Cloud Architecture",
+        description: "Scalable systems design with modern cloud services",
+      },
+      placeholder3: {
+        title: "IoT Dashboard",
+        description: "Real-time monitoring for connected devices",
+      },
+      placeholder4: {
+        title: "Web3 Integration",
+        description: "Exploring blockchain and decentralized applications",
       },
     },
     fcto: {
@@ -132,6 +180,11 @@ export const translations: Record<string, Translation> = {
       location: "Location",
       connect: "Connect with me",
     },
+    animations: {
+      maze: "Maze Pattern",
+      attractingSpheres: "Attracting Spheres",
+      gravitySphere: "Gravity Sphere",
+    },
   },
   es: {
     nav: {
@@ -140,6 +193,7 @@ export const translations: Record<string, Translation> = {
       skills: "Habilidades",
       contact: "Contacto",
       fcto: "CTO Fraccional",
+      projects: "Proyectos",
     },
     hero: {
       role: "Director de Tecnología Fraccional -fCTO",
@@ -169,9 +223,30 @@ export const translations: Record<string, Translation> = {
         description: "Traducción de requisitos empresariales en especificaciones técnicas garantizando el ajuste producto-mercado. Capacitado en priorización de funcionalidades, planificación de hojas de ruta y comunicación entre equipos técnicos y stakeholders para entregar productos de alta calidad que satisfagan las necesidades de los usuarios.",
       },
     },
+    projects: {
+      badge: "Portafolio",
+      title: "Proyectos",
+      description: "Aquí iré añadiendo enlaces a experimentos y proyectos de prueba de concepto en los que trabajo para entender tecnologías y su implementación.",
+      placeholder1: {
+        title: "Prototipo de IA",
+        description: "Experimentando con procesamiento de lenguaje natural y aprendizaje automático",
+      },
+      placeholder2: {
+        title: "Arquitectura Cloud",
+        description: "Diseño de sistemas escalables con servicios cloud modernos",
+      },
+      placeholder3: {
+        title: "Dashboard IoT",
+        description: "Monitorización en tiempo real para dispositivos conectados",
+      },
+      placeholder4: {
+        title: "Integración Web3",
+        description: "Explorando blockchain y aplicaciones descentralizadas",
+      },
+    },
     fcto: {
       title: "Liderazgo tecnológico a medida",
-      description: "En el mundo digital actual, la tecnología es un componente crítico para el éxito de cualquier negocio. Sin embargo, para las startups emergentes y las PYMES, contratar un Director de Tecnología (CTO) a tiempo completo puede ser un desafío financiero significativo. Aquí es donde entra el concepto de CTO Fraccional.",
+      description: "En el mundo digital actual, la tecnología es un componente crítico para el éxito de cualquier negocio. Sin embargo, para startups emergentes y las PYMES, contratar un Director de Tecnología (CTO) a tiempo completo puede ser un desafío financiero significativo. Aquí es donde entra el concepto de CTO Fraccional.",
       what: {
         title: "¿Qué es exactamente un CTO Fraccional?",
         description: "Un CTO Fraccional (Director de Tecnología Fraccional) es un profesional tecnológico experimentado que ofrece sus servicios y experiencia a tiempo parcial, según las necesidades específicas de tu negocio. Actúan como un socio estratégico, proporcionando liderazgo tecnológico sin el compromiso financiero de un empleado a tiempo completo.",
@@ -198,6 +273,11 @@ export const translations: Record<string, Translation> = {
       location: "Ubicación",
       connect: "Conéctate conmigo",
     },
+    animations: {
+      maze: "Patrón Laberinto",
+      attractingSpheres: "Esferas Atractivas",
+      gravitySphere: "Esfera Gravitatoria",
+    },
   },
   pt: {
     nav: {
@@ -206,6 +286,7 @@ export const translations: Record<string, Translation> = {
       skills: "Competências",
       contact: "Contacto",
       fcto: "CTO Fracionário",
+      projects: "Projetos",
     },
     hero: {
       role: "Diretor de Tecnologia Fracionário -fCTO",
@@ -233,6 +314,27 @@ export const translations: Record<string, Translation> = {
       product: {
         title: "Produto",
         description: "Tradução de requisitos de negócio em especificações técnicas garantindo o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
+      },
+    },
+    projects: {
+      badge: "Portfólio",
+      title: "Projetos",
+      description: "Aqui adicionarei links para experimentos e projetos de prova de conceito nos quais trabalho para entender tecnologias e sua implementação.",
+      placeholder1: {
+        title: "Protótipo de IA",
+        description: "Experimentando com processamento de linguagem natural e aprendizado de máquina",
+      },
+      placeholder2: {
+        title: "Arquitetura Cloud",
+        description: "Design de sistemas escaláveis com serviços de nuvem modernos",
+      },
+      placeholder3: {
+        title: "Dashboard IoT",
+        description: "Monitoramento em tempo real para dispositivos conectados",
+      },
+      placeholder4: {
+        title: "Integração Web3",
+        description: "Explorando blockchain e aplicações descentralizadas",
       },
     },
     fcto: {
@@ -264,7 +366,13 @@ export const translations: Record<string, Translation> = {
       location: "Localização",
       connect: "Conecte-se comigo",
     },
+    animations: {
+      maze: "Padrão Labirinto",
+      attractingSpheres: "Esferas Atraentes",
+      gravitySphere: "Esfera Gravitacional",
+    },
   },
 };
 
 export type Language = keyof typeof translations;
+
