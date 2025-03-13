@@ -28,6 +28,38 @@
 - `src/context/` - Contains React context providers
 - `src/utils/` - Contains utility functions and data
 
+## Color Palette
+
+The site uses a carefully selected color palette with CSS variables for theming:
+
+### Light Mode
+- Background: White (`--background: 0 0% 100%`)
+- Foreground/Text: Dark Gray (`--foreground: 240 10% 3.9%`)
+- Primary: Blue (`--primary: 210 100% 50%`)
+- Secondary: Light Gray (`--secondary: 240 5% 96%`)
+- Muted: Light Gray (`--muted: 240 5% 96%`)
+- Accent: Light Gray (`--accent: 240 5% 96%`)
+- Border: Light Gray (`--border: 240 6% 90%`)
+- Destructive: Red (`--destructive: 0 84% 60%`)
+
+### Dark Mode
+- Background: Dark Gray (`--background: 240 10% 3.9%`)
+- Foreground/Text: Off-White (`--foreground: 0 0% 98%`)
+- Primary: Blue (`--primary: 210 100% 50%`)
+- Secondary: Darker Gray (`--secondary: 240 4% 12%`)
+- Muted: Darker Gray (`--muted: 240 4% 12%`)
+- Accent: Darker Gray (`--accent: 240 4% 12%`)
+- Border: Dark Gray (`--border: 240 4% 16%`)
+- Destructive: Dark Red (`--destructive: 0 63% 31%`)
+
+### Special Effects
+- Glass (Light): `background: rgba(255, 255, 255, 0.7)`
+- Glass (Dark): `background: rgba(20, 20, 20, 0.7)`
+- Text Gradient: From white to transparent
+- Blur Effects: Various backdrop-filter blur values
+
+These colors are defined as CSS variables in the `index.css` file and can be modified there to update the global theme.
+
 ## How can I edit this code?
 
 There are several ways of editing your application.
