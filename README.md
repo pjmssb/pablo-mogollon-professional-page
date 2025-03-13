@@ -33,24 +33,24 @@
 The site uses a carefully selected color palette with CSS variables for theming:
 
 ### Light Mode
-- Background: White (`--background: 0 0% 100%`)
-- Foreground/Text: Dark Gray (`--foreground: 240 10% 3.9%`)
-- Primary: Blue (`--primary: 210 100% 50%`)
-- Secondary: Light Gray (`--secondary: 240 5% 96%`)
-- Muted: Light Gray (`--muted: 240 5% 96%`)
-- Accent: Light Gray (`--accent: 240 5% 96%`)
-- Border: Light Gray (`--border: 240 6% 90%`)
-- Destructive: Red (`--destructive: 0 84% 60%`)
+- Background: White (`--background: 0 0% 100%`, RGB: 255,255,255)
+- Foreground/Text: Dark Gray (`--foreground: 240 10% 3.9%`, RGB: 9,9,11)
+- Primary: Blue (`--primary: 210 100% 50%`, RGB: 0,128,255)
+- Secondary: Light Gray (`--secondary: 240 5% 96%`, RGB: 243,244,246)
+- Muted: Light Gray (`--muted: 240 5% 96%`, RGB: 243,244,246)
+- Accent: Light Gray (`--accent: 240 5% 96%`, RGB: 243,244,246)
+- Border: Light Gray (`--border: 240 6% 90%`, RGB: 226,228,231)
+- Destructive: Red (`--destructive: 0 84% 60%`, RGB: 245,74,74)
 
 ### Dark Mode
-- Background: Dark Gray (`--background: 240 10% 3.9%`)
-- Foreground/Text: Off-White (`--foreground: 0 0% 98%`)
-- Primary: Blue (`--primary: 210 100% 50%`)
-- Secondary: Darker Gray (`--secondary: 240 4% 12%`)
-- Muted: Darker Gray (`--muted: 240 4% 12%`)
-- Accent: Darker Gray (`--accent: 240 4% 12%`)
-- Border: Dark Gray (`--border: 240 4% 16%`)
-- Destructive: Dark Red (`--destructive: 0 63% 31%`)
+- Background: Dark Gray (`--background: 240 10% 3.9%`, RGB: 9,9,11)
+- Foreground/Text: Off-White (`--foreground: 0 0% 98%`, RGB: 250,250,250)
+- Primary: Blue (`--primary: 210 100% 50%`, RGB: 0,128,255)
+- Secondary: Darker Gray (`--secondary: 240 4% 12%`, RGB: 29,30,32)
+- Muted: Darker Gray (`--muted: 240 4% 12%`, RGB: 29,30,32)
+- Accent: Darker Gray (`--accent: 240 4% 12%`, RGB: 29,30,32)
+- Border: Dark Gray (`--border: 240 4% 16%`, RGB: 38,39,42)
+- Destructive: Dark Red (`--destructive: 0 63% 31%`, RGB: 127,29,29)
 
 ### Special Effects
 - Glass (Light): `background: rgba(255, 255, 255, 0.7)`
