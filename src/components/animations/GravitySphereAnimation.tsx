@@ -16,15 +16,15 @@ const GravitySphereAnimation: React.FC = () => {
     canvas.height = window.innerHeight;
     
     // Physics parameters
-    const G = 0.5; // Gravitational constant
+    const G = 5.5; // Gravitational constant
     const dotCount = 100;
     
     // Create the main sphere
     const sphere = {
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 10,
-      vy: (Math.random() - 0.5) * 10,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.5) * 6,
       radius: 20,
       mass: 100,
       color: "rgba(150, 150, 255, 0.3)"
