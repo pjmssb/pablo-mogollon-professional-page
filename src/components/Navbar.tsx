@@ -31,6 +31,7 @@ const Navbar: React.FC = () => {
     { href: "#experience", label: t('nav.experience') },
     { href: "#skills", label: t('nav.skills') },
     { href: "#projects", label: t('nav.projects') },
+    { href: "#opinion", label: t('nav.opinion') },
     { href: "#fcto", label: t('nav.fcto') },
     { href: "#contact", label: t('nav.contact') },
   ];

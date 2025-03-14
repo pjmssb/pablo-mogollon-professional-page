@@ -90,9 +90,16 @@ type Translation = {
     attractingSpheres: string;
     gravitySphere: string;
   };
+  opinion: {
+    title: string;
+    subtitle: string;
+    readMore: string;
+  };
 };
 
-export const translations: Record<string, Translation> = {
+export type Translations = Record<string, Translation>;
+
+export const translations: Translations = {
   en: {
     nav: {
       about: "About",
@@ -101,6 +108,7 @@ export const translations: Record<string, Translation> = {
       contact: "Contact",
       fcto: "fCTO",
       projects: "Projects",
+      opinion: "Opinion",
     },
     hero: {
       role: "Fractional Chief Technology Officer -fCTO",
@@ -185,6 +193,11 @@ export const translations: Record<string, Translation> = {
       attractingSpheres: "Attracting Spheres",
       gravitySphere: "Gravity Sphere",
     },
+    opinion: {
+      title: "Opinion",
+      subtitle: "My thoughts and perspectives on various technical topics and industry trends.",
+      readMore: "Read More",
+    },
   },
   es: {
     nav: {
@@ -194,6 +207,7 @@ export const translations: Record<string, Translation> = {
       contact: "Contacto",
       fcto: "CTO Fraccional",
       projects: "Proyectos",
+      opinion: "Opinión",
     },
     hero: {
       role: "Director de Tecnología Fraccional -fCTO",
@@ -278,6 +292,11 @@ export const translations: Record<string, Translation> = {
       attractingSpheres: "Esferas Atractivas",
       gravitySphere: "Esfera Gravitatoria",
     },
+    opinion: {
+      title: "Opinión",
+      subtitle: "Mis pensamientos y perspectivas sobre diversos temas técnicos y tendencias de la industria.",
+      readMore: "Leer Más",
+    },
   },
   pt: {
     nav: {
@@ -287,6 +306,7 @@ export const translations: Record<string, Translation> = {
       contact: "Contacto",
       fcto: "CTO Fracionário",
       projects: "Projetos",
+      opinion: "Opinião",
     },
     hero: {
       role: "Diretor de Tecnologia Fracionário -fCTO",
@@ -313,7 +333,7 @@ export const translations: Record<string, Translation> = {
       },
       product: {
         title: "Produto",
-        description: "Tradução de requisitos de negócio em especificações técnicas garantindo o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
+        description: "Tradução de requisitos de negócio em especificações técnicas garantizando o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
       },
     },
     projects: {
@@ -371,8 +391,12 @@ export const translations: Record<string, Translation> = {
       attractingSpheres: "Esferas Atraentes",
       gravitySphere: "Esfera Gravitacional",
     },
+    opinion: {
+      title: "Opinião",
+      subtitle: "Minhas ideias e perspectivas sobre diversos temas técnicos e tendências da indústria.",
+      readMore: "Ler Mais",
+    },
   },
 };
 
 export type Language = keyof typeof translations;
-
