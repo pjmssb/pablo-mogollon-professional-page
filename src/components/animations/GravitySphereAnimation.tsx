@@ -16,7 +16,7 @@ const GravitySphereAnimation: React.FC = () => {
     canvas.height = window.innerHeight;
     
     // Physics parameters
-    const G = 0.1; // Gravitational constant
+    const G = 0.5; // Gravitational constant
     const dotCount = 100;
     
     // Create the main sphere
@@ -42,8 +42,8 @@ const GravitySphereAnimation: React.FC = () => {
     }[] = [];
     
     for (let i = 0; i < dotCount; i++) {
-      const radius = 2;
-      const mass = 0.5;
+      const radius = 4;
+      const mass = 1.0;
       
       dots.push({
         x: Math.random() * canvas.width,
