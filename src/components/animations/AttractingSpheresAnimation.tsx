@@ -16,7 +16,7 @@ const AttractingSpheresAnimation: React.FC = () => {
     canvas.height = window.innerHeight;
     
     // Physics parameters
-    const G = 0.5; // Gravitational constant
+    const G = 0.7; // Gravitational constant
     const sphereCount = 6;
     const spheres: {
       x: number;
@@ -31,7 +31,7 @@ const AttractingSpheresAnimation: React.FC = () => {
     // Create spheres with random positions and velocities
     for (let i = 0; i < sphereCount; i++) {
       const radius = 15;
-      const mass = 10;
+      const mass = 20;
       const randomHue = Math.floor(Math.random() * 360);
       
       spheres.push({
