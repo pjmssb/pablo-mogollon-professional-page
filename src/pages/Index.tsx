@@ -7,10 +7,11 @@ import Projects from "@/components/Projects";
 import FractionalCTO from "@/components/FractionalCTO";
 import Contact from "@/components/Contact";
 import Opinion from "@/components/Opinion";
+import PageLayout from "@/layout/PageLayout";
 
 const Index = () => {
   return (
-    <>
+    <PageLayout>
       <Hero />
       <Experience />
       <Skills />
@@ -18,7 +19,7 @@ const Index = () => {
       <Opinion />
       <FractionalCTO />
       <Contact />
-    </>
+    </PageLayout>
   );
 };
 

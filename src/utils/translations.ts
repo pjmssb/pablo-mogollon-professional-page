@@ -1,3 +1,4 @@
+
 type Translation = {
   nav: {
     about: string;
@@ -6,6 +7,7 @@ type Translation = {
     contact: string;
     fcto: string;
     projects: string;
+    opinion: string;
   };
   hero: {
     role: string;
