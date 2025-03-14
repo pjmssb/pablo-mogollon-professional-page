@@ -1,38 +1,72 @@
 
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
-import AnimatedText from "./AnimatedText";
 import { useLanguage } from "@/context/LanguageContext";
 
 const experiences = [
   {
     title: "Chief Technology Officer",
-    company: "Tech Innovations Spain",
-    period: "2020 - Present",
+    company: "Smart Voting",
+    period: "2022 - Present",
     description:
-      "Leading the technology strategy and engineering teams across multiple product lines. Responsible for architectural decisions, team growth, and technology innovation.",
+      "Led technical team development, platform lifecycle, and AWS architecture design serving 35,000+ voters with 100% system availability."
   },
   {
-    title: "VP of Engineering",
-    company: "Digital Solutions Madrid",
-    period: "2017 - 2020",
+    title: "Software Development Team Lead",
+    company: "Vacasa",
+    period: "2021 - 2022",
     description:
-      "Managed a team of 40+ engineers, implemented agile methodologies, and drove the technical direction for the company's flagship products.",
+      "Led remote team, designed APIs, reduced reservation errors from 18% to <1%, migrated monolith to microservices."
   },
   {
-    title: "Senior Software Architect",
-    company: "Barcelona Systems",
-    period: "2014 - 2017",
+    title: "Advanced Analytics Head",
+    company: "Option | Expertos en aceleración digital y ecosistemas",
+    period: "2019 - 2021",
     description:
-      "Designed and implemented scalable backend systems serving millions of users. Led architectural reviews and mentored junior developers.",
+      "Led data engineering teams, Machine Learning projects, talent acquisition, and BI initiatives."
   },
   {
-    title: "Lead Developer",
-    company: "Innovation Labs",
-    period: "2011 - 2014",
+    title: "Manager of Software Development - Legacy Systems",
+    company: "TransUnion",
+    period: "2018 - 2018",
     description:
-      "Led development of cutting-edge web applications using modern JavaScript frameworks and cloud-native technologies.",
+      "Restructured team with agile practices, resolved backlogged requirements, eliminated legal non-compliance risks."
   },
+  {
+    title: "Regional IT Plan Manager - LATAM",
+    company: "TransUnion",
+    period: "2017 - 2018",
+    description:
+      "Defined technology roadmap, managed regional projects, implemented SAFe methodology across Latin America business units."
+  },
+  {
+    title: "IT & Operations Manager",
+    company: "TransUnion",
+    period: "2013 - 2016",
+    description:
+      "Achieved 99.998% uptime, reduced response times below 1 second, launched new credit risk products."
+  },
+  {
+    title: "Project Manager & Software Development Area Leader",
+    company: "TransUnion",
+    period: "2011 - 2013",
+    description:
+      "Coordinated platform migration, achieved 99.99% availability, reduced response time by 65%."
+  },
+  {
+    title: "Manager of Regional Systems Tech. & Dev.",
+    company: "TransUnion",
+    period: "2007 - 2011",
+    description:
+      "Led high-availability platform, launched regional data center, migrated legacy systems with 99.9% uptime."
+  },
+  {
+    title: "Information Technology Manager",
+    company: "TransUnion",
+    period: "2006 - 2007",
+    description:
+      "Led development teams, stabilized platform achieving 99.5% uptime."
+  }
 ];
 
 const Experience: React.FC = () => {
