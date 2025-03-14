@@ -23,8 +23,8 @@ const GravitySphereAnimation: React.FC = () => {
     const sphere = {
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 4,
-      vy: (Math.random() - 0.5) * 4,
+      vx: (Math.random() - 0.5) * 10,
+      vy: (Math.random() - 0.5) * 10,
       radius: 20,
       mass: 100,
       color: "rgba(150, 150, 255, 0.3)"
