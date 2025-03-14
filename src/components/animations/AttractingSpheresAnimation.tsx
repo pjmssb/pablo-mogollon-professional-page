@@ -37,8 +37,8 @@ const AttractingSpheresAnimation: React.FC = () => {
       spheres.push({
         x: Math.random() * (canvas.width - 2 * radius) + radius,
         y: Math.random() * (canvas.height - 2 * radius) + radius,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2,
+        vx: (Math.random() - 0.2) * 2,
+        vy: (Math.random() - 0.2) * 2,
         radius,
         mass,
         color: `hsla(${randomHue}, 70%, 70%, 0.3)`
