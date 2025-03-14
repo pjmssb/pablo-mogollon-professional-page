@@ -16,7 +16,7 @@ const AttractingSpheresAnimation: React.FC = () => {
     canvas.height = window.innerHeight;
     
     // Physics parameters
-    const G = 0.7; // Gravitational constant
+    const G = 1.5; // Gravitational constant
     const sphereCount = 6;
     const spheres: {
       x: number;
