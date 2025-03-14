@@ -64,7 +64,7 @@ const AttractingSpheresAnimation: React.FC = () => {
             if (distance >= 0.5 * spheres[i].radius) {
               // Attraction when far
               force = (G * spheres[i].mass * spheres[j].mass) / (distance * distance);
-            } else if (distance <= spheres[i].radius + spheres[j].radius) {
+            } else if (distance <= (spheres[i].radius + spheres[j].radius)/2) {
               // Repulsion when too close
               force = -2 * G * spheres[i].mass * spheres[j].mass / (distance * distance);
             }
