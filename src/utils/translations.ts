@@ -114,7 +114,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Fractional Chief Technology Officer -fCTO",
-      description: "Spanish technology leader with expertise in building innovative solutions and leading engineering teams to success.",
+      description: "Technology leader with 18+ years of experience managing distributed teams across global markets. Expert in cloud architecture, data analytics, and software development. Bilingual professional who combines strategic vision with technical expertise to drive digital transformation and build high-performing teams for startups and enterprises.",
       getInTouch: "Get in Touch",
       learnMore: "Learn More",
     },
@@ -213,7 +213,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Director de Tecnología Fraccional -fCTO",
-      description: "Líder tecnológico español con experiencia en la construcción de soluciones innovadoras y en la dirección de equipos de ingeniería hacia el éxito.",
+      description: "Líder tecnológico con más de 18 años de experiencia en la gestión de equipos distribuidos en mercados globales. Experto en arquitectura en la nube, análisis de datos y desarrollo de software. Profesional bilingüe que combina la visión estratégica con la experiencia técnica para impulsar la transformación digital y crear equipos de alto rendimiento para startups y empresas.",
       getInTouch: "Contactar",
       learnMore: "Saber más",
     },
@@ -312,7 +312,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Diretor de Tecnologia Fracionário -fCTO",
-      description: "Líder tecnológico espanhol com experiência na construção de soluções inovadoras e na liderança de equipas de engenharia para o sucesso.",
+      description: "Líder tecnológico com mais de 18 anos de experiência na gestão de equipas distribuídas em mercados globais. Especialista em arquitetura de nuvem, análise de dados e desenvolvimento de software. Profissional bilingue que combina visão estratégica com conhecimentos técnicos para impulsionar a transformação digital e criar equipas de elevado desempenho para startups e empresas.",
       getInTouch: "Contactar",
       learnMore: "Saber mais",
     },
