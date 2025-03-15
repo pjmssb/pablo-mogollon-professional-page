@@ -6,11 +6,12 @@ import AppearingComponent from "./AppearingComponent";
 import { ExternalLink } from "lucide-react";
 
 type OpinionItem = {
+  type: "article" | "video" | "podcast" | "book";
   title: string;
   description: string;
-  link: string;
-  type: "article" | "video" | "podcast" | "book";
   date: string;
+  url: string;
+  organization?: string;
 };
 
 const Opinion: React.FC = () => {
@@ -18,46 +19,62 @@ const Opinion: React.FC = () => {
   
   const opinionItems: OpinionItem[] = [
     {
-      title: "The Future of Tech Leadership",
-      description: "My thoughts on how technical leadership is evolving in the age of AI and remote work.",
-      link: "https://example.com/future-tech-leadership",
-      type: "article",
-      date: "2023-06-15",
-    },
-    {
-      title: "Why MVP Should Mean Minimal Viable Process",
-      description: "How lean methodologies can be applied to team processes, not just products.",
-      link: "https://example.com/minimal-viable-process",
-      type: "article",
-      date: "2023-04-22",
-    },
-    {
-      title: "Technical Debt: The Silent Project Killer",
-      description: "Understanding when to take on technical debt and when to pay it back.",
-      link: "https://example.com/technical-debt",
       type: "video",
-      date: "2023-03-10",
+      title: "Videoconferencia - Blockchain, ¿Qué es realmente?",
+      description: "Charla de iniciación a los mecanismos y usos básicos de blockchain para la Fundación Cultural El Cinco a las Cinco",
+      date: "Febrero 2025",
+      organization: "Fundación Cultural El Cinco a las Cinco",
+      url: "https://youtu.be/gMAscxkMBPc"
     },
     {
-      title: "The CTO's Guide to Building Remote Teams",
-      description: "Strategies I've used to build effective remote engineering teams across time zones.",
-      link: "https://example.com/remote-teams-guide",
-      type: "podcast",
-      date: "2023-02-05",
-    },
-    {
-      title: "Breaking Down Microservices Myths",
-      description: "When microservices make sense and when they're adding unnecessary complexity.",
-      link: "https://example.com/microservices-myths",
       type: "article",
-      date: "2022-11-18",
+      title: "Siguiendo la pista de Satoshi Nakamoto",
+      description: "Comentario sobre los efectos prácticos de la transparencia, la anonimicidad e inmutabilidad de la red Ethereum",
+      date: "Febrero, 2025",
+      url: "https://www.linkedin.com/pulse/siguiendo-la-pista-de-satoshi-nakamoto-pablo-mogollon-x7ctf/"
     },
     {
-      title: "The Psychology of Developer Productivity",
-      description: "What actually makes developers productive? It's not what most managers think.",
-      link: "https://example.com/developer-productivity",
+      type: "article",
+      title: "Blockchain: ¿Transparente o Anónima?",
+      description: "Explicación de la aparente contradicción entre las características de anonimicidad y transparencia en Blockchain",
+      date: "Febrero, 2025",
+      url: "https://www.linkedin.com/pulse/blockchain-transparente-o-an%25C3%25B3nima-pablo-mogollon-vblaf/"
+    },
+    {
+      type: "article",
+      title: "Finanzas y Blockchain: Guía Simple de TradFi, CeFi y DeFi",
+      description: "Pequeña introducción para entender algunas características diferenciadoras entre las nuevas modalidades de servicios financieros basados en blockchain",
+      date: "Enero, 2025",
+      url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7290415125570752512/"
+    },
+    {
+      type: "article",
+      title: "Blockchain: La paradoja de la seguridad",
+      description: "¿Cómo es posible que se ofrezca blockchain como un repositorio de datos ultra-seguro y sin embargo todas las semanas encontramos noticias de servicios basados en blockchain hackeados?",
+      date: "Enero, 2025",
+      url: "#"
+    },
+    {
       type: "video",
-      date: "2022-09-30",
+      title: "Conferencia - Blockchain en entornos empresariales",
+      description: "Videoconferencia en español para el Segundo Congreso Internacional de Ingeniería de la Universidad Libre Seccional Cúcuta",
+      date: "Noviembre, 2023",
+      organization: "Universidad Libre Seccional Cúcuta",
+      url: "https://youtu.be/NKUD5Dmxws8"
+    },
+    {
+      type: "article",
+      title: "Classical Reads on Software Development Management",
+      description: "Comentario sobre diversos libros clásicos sobre Desarrollo de Software y Liderazgo de Tecnología",
+      date: "Febrero, 2023",
+      url: "#"
+    },
+    {
+      type: "article",
+      title: "Coronavirus, data & responsibility",
+      description: "Revisión de diversos casos de mala interpretación estadística de datos sobre COVID-19 en los medios, sus potenciales impactos y alternativas para interpretarlos",
+      date: "Marzo, 2020",
+      url: "#"
     }
   ];
 
@@ -74,15 +91,6 @@ const Opinion: React.FC = () => {
       default:
         return "📌";
     }
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'es-ES', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    }).format(date);
   };
 
   return (
@@ -107,12 +115,17 @@ const Opinion: React.FC = () => {
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="text-xl font-bold">{item.title}</h3>
                       <span className="text-sm text-muted-foreground whitespace-nowrap ml-2">
-                        {formatDate(item.date)}
+                        {item.date}
                       </span>
                     </div>
-                    <p className="text-muted-foreground mb-4">{item.description}</p>
+                    <p className="text-muted-foreground mb-3">{item.description}</p>
+                    {item.organization && (
+                      <p className="text-sm text-primary mb-3">
+                        {item.organization}
+                      </p>
+                    )}
                     <a 
-                      href={item.link} 
+                      href={item.url} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex items-center text-primary hover:underline mt-auto"
