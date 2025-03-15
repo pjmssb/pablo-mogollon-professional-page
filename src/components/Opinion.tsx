@@ -8,7 +8,8 @@ import { ExternalLink } from "lucide-react";
 const Opinion: React.FC = () => {
   const { t, language } = useLanguage();
   
-  const opinionItems = t('opinion.items');
+  // Cast to an array to make TypeScript happy
+  const opinionItems = t('opinion.items') as any[];
 
   const getTypeIcon = (type: string) => {
     switch (type) {
