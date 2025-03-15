@@ -96,6 +96,14 @@ type Translation = {
     title: string;
     subtitle: string;
     readMore: string;
+    items: Array<{
+      type: string;
+      title: string;
+      description: string;
+      date: string;
+      organization?: string;
+      url: string;
+    }>;
   };
 };
 
@@ -199,7 +207,67 @@ export const translations: Translations = {
       title: "Opinion",
       subtitle: "My thoughts and perspectives on various technical topics and industry trends.",
       readMore: "Read More",
-    },
+      items: [
+        {
+          type: "video",
+          title: "Video Conference - Blockchain, What is it really?",
+          description: "Introductory talk on blockchain mechanisms and basic uses for the El Cinco a las Cinco Cultural Foundation",
+          date: "February 2025",
+          organization: "El Cinco a las Cinco Cultural Foundation",
+          url: "https://youtu.be/gMAscxkMBPc"
+        },
+        {
+          type: "article",
+          title: "Following Satoshi Nakamoto's Trail",
+          description: "Commentary on the practical effects of transparency, anonymity, and immutability of the Ethereum network",
+          date: "February 2025",
+          url: "https://www.linkedin.com/pulse/siguiendo-la-pista-de-satoshi-nakamoto-pablo-mogollon-x7ctf/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: Transparent or Anonymous?",
+          description: "Explanation of the apparent contradiction between anonymity and transparency characteristics in Blockchain",
+          date: "February 2025",
+          url: "https://www.linkedin.com/pulse/blockchain-transparente-o-an%25C3%25B3nima-pablo-mogollon-vblaf/"
+        },
+        {
+          type: "article",
+          title: "Finance and Blockchain: Simple Guide to TradFi, CeFi, and DeFi",
+          description: "Brief introduction to understand some differentiating characteristics between new blockchain-based financial service modalities",
+          date: "January 2025",
+          url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7290415125570752512/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: The Security Paradox",
+          description: "How is it possible that blockchain is offered as an ultra-secure data repository and yet every week we find news of hacked blockchain-based services?",
+          date: "January 2025",
+          url: "#"
+        },
+        {
+          type: "video",
+          title: "Conference - Blockchain in Business Environments",
+          description: "Video conference in Spanish for the Second International Engineering Congress of Universidad Libre Seccional Cúcuta",
+          date: "November 2023",
+          organization: "Universidad Libre Seccional Cúcuta",
+          url: "https://youtu.be/NKUD5Dmxws8"
+        },
+        {
+          type: "article",
+          title: "Classical Reads on Software Development Management",
+          description: "Commentary on various classic books on Software Development and Technology Leadership",
+          date: "February 2023",
+          url: "#"
+        },
+        {
+          type: "article",
+          title: "Coronavirus, Data & Responsibility",
+          description: "Review of various cases of statistical misinterpretation of COVID-19 data in the media, their potential impacts, and alternatives for interpreting them",
+          date: "March 2020",
+          url: "#"
+        }
+      ]
+    }
   },
   es: {
     nav: {
@@ -298,7 +366,67 @@ export const translations: Translations = {
       title: "Opinión",
       subtitle: "Mis pensamientos y perspectivas sobre diversos temas técnicos y tendencias de la industria.",
       readMore: "Leer Más",
-    },
+      items: [
+        {
+          type: "video",
+          title: "Videoconferencia - Blockchain, ¿Qué es realmente?",
+          description: "Charla de iniciación a los mecanismos y usos básicos de blockchain para la Fundación Cultural El Cinco a las Cinco",
+          date: "Febrero 2025",
+          organization: "Fundación Cultural El Cinco a las Cinco",
+          url: "https://youtu.be/gMAscxkMBPc"
+        },
+        {
+          type: "article",
+          title: "Siguiendo la pista de Satoshi Nakamoto",
+          description: "Comentario sobre los efectos prácticos de la transparencia, la anonimicidad e inmutabilidad de la red Ethereum",
+          date: "Febrero, 2025",
+          url: "https://www.linkedin.com/pulse/siguiendo-la-pista-de-satoshi-nakamoto-pablo-mogollon-x7ctf/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: ¿Transparente o Anónima?",
+          description: "Explicación de la aparente contradicción entre las características de anonimicidad y transparencia en Blockchain",
+          date: "Febrero, 2025",
+          url: "https://www.linkedin.com/pulse/blockchain-transparente-o-an%25C3%25B3nima-pablo-mogollon-vblaf/"
+        },
+        {
+          type: "article",
+          title: "Finanzas y Blockchain: Guía Simple de TradFi, CeFi y DeFi",
+          description: "Pequeña introducción para entender algunas características diferenciadoras entre las nuevas modalidades de servicios financieros basados en blockchain",
+          date: "Enero, 2025",
+          url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7290415125570752512/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: La paradoja de la seguridad",
+          description: "¿Cómo es posible que se ofrezca blockchain como un repositorio de datos ultra-seguro y sin embargo todas las semanas encontramos noticias de servicios basados en blockchain hackeados?",
+          date: "Enero, 2025",
+          url: "#"
+        },
+        {
+          type: "video",
+          title: "Conferencia - Blockchain en entornos empresariales",
+          description: "Videoconferencia en español para el Segundo Congreso Internacional de Ingeniería de la Universidad Libre Seccional Cúcuta",
+          date: "Noviembre, 2023",
+          organization: "Universidad Libre Seccional Cúcuta",
+          url: "https://youtu.be/NKUD5Dmxws8"
+        },
+        {
+          type: "article",
+          title: "Classical Reads on Software Development Management",
+          description: "Comentario sobre diversos libros clásicos sobre Desarrollo de Software y Liderazgo de Tecnología",
+          date: "Febrero, 2023",
+          url: "#"
+        },
+        {
+          type: "article",
+          title: "Coronavirus, data & responsibility",
+          description: "Revisión de diversos casos de mala interpretación estadística de datos sobre COVID-19 en los medios, sus potenciales impactos y alternativas para interpretarlos",
+          date: "Marzo, 2020",
+          url: "#"
+        }
+      ]
+    }
   },
   pt: {
     nav: {
@@ -397,8 +525,68 @@ export const translations: Translations = {
       title: "Opinião",
       subtitle: "Minhas ideias e perspectivas sobre diversos temas técnicos e tendências da indústria.",
       readMore: "Ler Mais",
-    },
-  },
+      items: [
+        {
+          type: "video",
+          title: "Videoconferência - Blockchain, O que é realmente?",
+          description: "Palestra introdutória sobre mecanismos e usos básicos de blockchain para a Fundação Cultural El Cinco a las Cinco",
+          date: "Fevereiro 2025",
+          organization: "Fundação Cultural El Cinco a las Cinco",
+          url: "https://youtu.be/gMAscxkMBPc"
+        },
+        {
+          type: "article",
+          title: "Seguindo a pista de Satoshi Nakamoto",
+          description: "Comentário sobre os efeitos práticos da transparência, anonimato e imutabilidade da rede Ethereum",
+          date: "Fevereiro, 2025",
+          url: "https://www.linkedin.com/pulse/siguiendo-la-pista-de-satoshi-nakamoto-pablo-mogollon-x7ctf/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: Transparente ou Anônima?",
+          description: "Explicação da aparente contradição entre as características de anonimato e transparência no Blockchain",
+          date: "Fevereiro, 2025",
+          url: "https://www.linkedin.com/pulse/blockchain-transparente-o-an%25C3%25B3nima-pablo-mogollon-vblaf/"
+        },
+        {
+          type: "article",
+          title: "Finanças e Blockchain: Guia Simples de TradFi, CeFi e DeFi",
+          description: "Breve introdução para entender algumas características diferenciadoras entre as novas modalidades de serviços financeiros baseados em blockchain",
+          date: "Janeiro, 2025",
+          url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7290415125570752512/"
+        },
+        {
+          type: "article",
+          title: "Blockchain: O paradoxo da segurança",
+          description: "Como é possível que o blockchain seja oferecido como um repositório de dados ultra-seguro e ainda assim todas as semanas encontramos notícias de serviços baseados em blockchain hackeados?",
+          date: "Janeiro, 2025",
+          url: "#"
+        },
+        {
+          type: "video",
+          title: "Conferência - Blockchain em ambientes empresariais",
+          description: "Videoconferência em espanhol para o Segundo Congresso Internacional de Engenharia da Universidade Livre Seccional Cúcuta",
+          date: "Novembro, 2023",
+          organization: "Universidade Livre Seccional Cúcuta",
+          url: "https://youtu.be/NKUD5Dmxws8"
+        },
+        {
+          type: "article",
+          title: "Leituras Clássicas sobre Gestão de Desenvolvimento de Software",
+          description: "Comentário sobre vários livros clássicos sobre Desenvolvimento de Software e Liderança Tecnológica",
+          date: "Fevereiro, 2023",
+          url: "#"
+        },
+        {
+          type: "article",
+          title: "Coronavírus, dados e responsabilidade",
+          description: "Revisão de vários casos de má interpretação estatística de dados sobre COVID-19 na mídia, seus potenciais impactos e alternativas para interpretá-los",
+          date: "Março, 2020",
+          url: "#"
+        }
+      ]
+    }
+  }
 };
 
 export type Language = keyof typeof translations;
