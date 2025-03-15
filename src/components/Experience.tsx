@@ -7,65 +7,74 @@ const experiences = [
   {
     title: "Chief Technology Officer",
     company: "Smart Voting",
+    country: "Portugal",
     period: "2022 - Present",
     description:
-      "Led technical team development, platform lifecycle, and AWS architecture design serving 35,000+ voters with 100% system availability."
+      "Led technical strategy, managed remote team, implemented cloud infrastructure, and developed product roadmap."
   },
   {
     title: "Software Development Team Lead",
     company: "Vacasa",
+    country: "Chile",
     period: "2021 - 2022",
     description:
-      "Led remote team, designed APIs, reduced reservation errors from 18% to <1%, migrated monolith to microservices."
+      "Led migration from monolith to microservices, reduced reservation errors, and mentored cross-functional team."
   },
   {
     title: "Advanced Analytics Head",
-    company: "Option | Expertos en aceleración digital y ecosistemas",
+    company: "Option",
+    country: "Chile",
     period: "2019 - 2021",
     description:
-      "Led data engineering teams, Machine Learning projects, talent acquisition, and BI initiatives."
+      "Led Machine Learning and Business Intelligence projects, managed team of Data Engineers and Scientists."
   },
   {
     title: "Manager of Software Development - Legacy Systems",
     company: "TransUnion",
+    country: "Colombia",
     period: "2018 - 2018",
     description:
-      "Restructured team with agile practices, resolved backlogged requirements, eliminated legal non-compliance risks."
+      "Restructured team with agile practices, resolved backlog issues, and eliminated compliance risks."
   },
   {
     title: "Regional IT Plan Manager - LATAM",
     company: "TransUnion",
+    country: "Chile",
     period: "2017 - 2018",
     description:
-      "Defined technology roadmap, managed regional projects, implemented SAFe methodology across Latin America business units."
+      "Defined Technology Evolution Roadmap for LATAM and managed regional projects across multiple countries."
   },
   {
     title: "IT & Operations Manager",
     company: "TransUnion",
+    country: "Chile",
     period: "2013 - 2016",
     description:
-      "Achieved 99.998% uptime, reduced response times below 1 second, launched new credit risk products."
+      "Achieved 99.998% uptime, reduced response times, and launched new credit risk products."
   },
   {
     title: "Project Manager & Software Development Area Leader",
     company: "TransUnion",
+    country: "Chile",
     period: "2011 - 2013",
     description:
-      "Coordinated platform migration, achieved 99.99% availability, reduced response time by 65%."
+      "Coordinated platform migration with international teams, improved system availability and response times."
   },
   {
     title: "Manager of Regional Systems Tech. & Dev.",
     company: "TransUnion",
+    country: "Guatemala",
     period: "2007 - 2011",
     description:
-      "Led high-availability platform, launched regional data center, migrated legacy systems with 99.9% uptime."
+      "Led high-performance platform design and launched regional data center serving multiple countries."
   },
   {
     title: "Information Technology Manager",
     company: "TransUnion",
+    country: "Costa Rica",
     period: "2006 - 2007",
     description:
-      "Led development teams, stabilized platform achieving 99.5% uptime."
+      "Led Software Development teams and stabilized platform with 99.5% uptime."
   }
 ];
 
@@ -112,7 +121,12 @@ const Experience: React.FC = () => {
                         {exp.period}
                       </span>
                     </div>
-                    <p className="text-primary font-medium mb-3">{exp.company}</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <p className="text-primary font-medium">{exp.company}</p>
+                      <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                        {exp.country}
+                      </span>
+                    </div>
                     <p className="text-muted-foreground">{exp.description}</p>
                   </div>
                 </div>
