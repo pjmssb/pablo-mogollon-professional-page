@@ -3,6 +3,10 @@ import React, { useRef, useEffect } from "react";
 
 const GravitySphereAnimation: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const universalColors = {
+    sphere: "rgba(125, 125, 255, 0.35)", // Mid-tone blue with balanced opacity
+    dot: (opacity: number) => `rgba(147, 112, 219, ${opacity})` // Light purple (works in both modes)
+  };
   
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -27,7 +31,7 @@ const GravitySphereAnimation: React.FC = () => {
       vy: (Math.random() - 0.5) * 6,
       radius: 20,
       mass: 100,
-      color: "rgba(150, 150, 255, 0.3)"
+      color: universalColors.sphere
     };
     
     // Create small dots
@@ -42,7 +46,7 @@ const GravitySphereAnimation: React.FC = () => {
     }[] = [];
     
     for (let i = 0; i < dotCount; i++) {
-      const radius = 4;
+      const radius = 3;
       const mass = 1.0;
       
       dots.push({
@@ -52,7 +56,8 @@ const GravitySphereAnimation: React.FC = () => {
         vy: 0,
         radius,
         mass,
-        color: `rgba(200, 200, 255, ${Math.random() * 0.3 + 0.1})`
+        //color: `rgba(200, 200, 255, ${Math.random() * 0.3 + 0.1})`
+        color: universalColors.dot(Math.random() * 0.3 + 0.15)
       });
     }
     
