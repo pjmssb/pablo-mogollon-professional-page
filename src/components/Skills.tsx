@@ -1,8 +1,6 @@
 
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
-import { Button } from "./ui/button";
-import { Download } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const Skills: React.FC = () => {

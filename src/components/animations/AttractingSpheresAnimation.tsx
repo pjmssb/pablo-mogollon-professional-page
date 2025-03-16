@@ -1,4 +1,3 @@
-
 import React, { useRef, useEffect } from "react";
 
 const AttractingSpheresAnimation: React.FC = () => {
@@ -15,8 +14,8 @@ const AttractingSpheresAnimation: React.FC = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     
-    // Physics parameters
-    const G = 10.0; // Gravitational constant
+    // Physics parameters - Increased gravity from 10.0 to 25.0
+    const G = 25.0; // Gravitational constant - increased for stronger attraction
     const sphereCount = 8;
     const spheres: {
       x: number;

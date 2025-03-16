@@ -94,10 +94,10 @@ const Experience: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
               {t('experience.sectionTitle')}
             </h2>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground text-lg mb-6">
               {t('experience.subtitle')}
             </p>
-            <Button variant="outline" className="group">
+            <Button variant="outline" className="group mt-4">
               <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
               <a href="/public/CV(en)PabloMogollon.pdf" download className="inline-flex items-center">
                 {t('skills.downloadCV')}

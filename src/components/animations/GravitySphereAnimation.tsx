@@ -1,4 +1,3 @@
-
 import React, { useRef, useEffect } from "react";
 
 const GravitySphereAnimation: React.FC = () => {
@@ -19,8 +18,8 @@ const GravitySphereAnimation: React.FC = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     
-    // Physics parameters
-    const G = 5.5; // Gravitational constant
+    // Physics parameters - Increased gravity from 5.5 to 15.0
+    const G = 15.0; // Gravitational constant - increased for stronger attraction
     const dotCount = 100;
     
     // Create the main sphere
@@ -56,7 +55,6 @@ const GravitySphereAnimation: React.FC = () => {
         vy: 0,
         radius,
         mass,
-        //color: `rgba(200, 200, 255, ${Math.random() * 0.3 + 0.1})`
         color: universalColors.dot(Math.random() * 0.3 + 0.15)
       });
     }
