@@ -1,6 +1,8 @@
 
 import React from "react";
 import AppearingComponent from "./AppearingComponent";
+import { Button } from "./ui/button";
+import { Download } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const experiences = [
@@ -86,6 +88,12 @@ const Experience: React.FC = () => {
             <p className="text-muted-foreground text-lg">
               {t('experience.subtitle')}
             </p>
+            <Button variant="outline" className="group">
+              <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+              <a href="/public/CV(en)PabloMogollon.pdf" download className="inline-flex items-center">
+                {t('skills.downloadCV')}
+              </a>
+            </Button>
           </AppearingComponent>
         </div>
 

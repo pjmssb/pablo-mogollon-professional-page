@@ -37,12 +37,6 @@ const Skills: React.FC = () => {
             <p className="text-muted-foreground text-lg mb-6">
               {t('skills.subtitle')}
             </p>
-            <Button variant="outline" className="group">
-              <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
-              <a href="/resume.pdf" download className="inline-flex items-center">
-                {t('skills.downloadCV')}
-              </a>
-            </Button>
           </AppearingComponent>
         </div>
 

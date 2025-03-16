@@ -16,8 +16,8 @@ const AttractingSpheresAnimation: React.FC = () => {
     canvas.height = window.innerHeight;
     
     // Physics parameters
-    const G = 4.5; // Gravitational constant
-    const sphereCount = 6;
+    const G = 10.0; // Gravitational constant
+    const sphereCount = 8;
     const spheres: {
       x: number;
       y: number;
@@ -66,7 +66,7 @@ const AttractingSpheresAnimation: React.FC = () => {
               force = (G * spheres[i].mass * spheres[j].mass) / (distance * distance);
             } else if (distance <= (spheres[i].radius + spheres[j].radius)/4) {
               // Repulsion when too close
-              force = -2 * G * spheres[i].mass * spheres[j].mass / (distance * distance);
+              force = -1 * G * spheres[i].mass * spheres[j].mass / (distance * distance);
             }
             
             // Apply force to velocities
