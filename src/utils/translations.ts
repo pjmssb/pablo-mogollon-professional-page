@@ -1,4 +1,3 @@
-
 type Translation = {
   nav: {
     about: string;
@@ -273,7 +272,7 @@ export const translations: Translations = {
     nav: {
       about: "Sobre mí",
       experience: "Experiencia",
-      skills: "Habilidades",
+      skills: "Competencias",
       contact: "Contacto",
       fcto: "CTO Fraccional",
       projects: "Proyectos",
@@ -291,7 +290,7 @@ export const translations: Translations = {
       sectionTitle: "Experiencia Profesional",
     },
     skills: {
-      title: "Experiencia",
+      title: "Competencias",
       subtitle: "Una visión completa de mis capacidades profesionales y experiencia técnica.",
       downloadCV: "Descargar CV",
       leadership: {
@@ -463,7 +462,7 @@ export const translations: Translations = {
       },
       product: {
         title: "Produto",
-        description: "Tradução de requisitos de negócio em especificações técnicas garantizando o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
+        description: "Tradução de requisitos de negócio em especificações técnicas garantindo o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
       },
     },
     projects: {
