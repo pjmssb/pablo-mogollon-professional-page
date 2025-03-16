@@ -5,61 +5,11 @@ import { useLanguage } from "@/context/LanguageContext";
 import AppearingComponent from "./AppearingComponent";
 import { ExternalLink } from "lucide-react";
 
-type OpinionItem = {
-  title: string;
-  description: string;
-  link: string;
-  type: "article" | "video" | "podcast" | "book";
-  date: string;
-};
-
 const Opinion: React.FC = () => {
   const { t, language } = useLanguage();
   
-  const opinionItems: OpinionItem[] = [
-    {
-      title: "The Future of Tech Leadership",
-      description: "My thoughts on how technical leadership is evolving in the age of AI and remote work.",
-      link: "https://example.com/future-tech-leadership",
-      type: "article",
-      date: "2023-06-15",
-    },
-    {
-      title: "Why MVP Should Mean Minimal Viable Process",
-      description: "How lean methodologies can be applied to team processes, not just products.",
-      link: "https://example.com/minimal-viable-process",
-      type: "article",
-      date: "2023-04-22",
-    },
-    {
-      title: "Technical Debt: The Silent Project Killer",
-      description: "Understanding when to take on technical debt and when to pay it back.",
-      link: "https://example.com/technical-debt",
-      type: "video",
-      date: "2023-03-10",
-    },
-    {
-      title: "The CTO's Guide to Building Remote Teams",
-      description: "Strategies I've used to build effective remote engineering teams across time zones.",
-      link: "https://example.com/remote-teams-guide",
-      type: "podcast",
-      date: "2023-02-05",
-    },
-    {
-      title: "Breaking Down Microservices Myths",
-      description: "When microservices make sense and when they're adding unnecessary complexity.",
-      link: "https://example.com/microservices-myths",
-      type: "article",
-      date: "2022-11-18",
-    },
-    {
-      title: "The Psychology of Developer Productivity",
-      description: "What actually makes developers productive? It's not what most managers think.",
-      link: "https://example.com/developer-productivity",
-      type: "video",
-      date: "2022-09-30",
-    }
-  ];
+  // Cast to an array to make TypeScript happy
+  const opinionItems = t('opinion.items') as any[];
 
   const getTypeIcon = (type: string) => {
     switch (type) {
@@ -76,15 +26,6 @@ const Opinion: React.FC = () => {
     }
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'es-ES', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    }).format(date);
-  };
-
   return (
     <section id="opinion" className="py-16">
       <div className="container mx-auto px-4">
@@ -98,7 +39,7 @@ const Opinion: React.FC = () => {
         </AppearingComponent>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {opinionItems.map((item, index) => (
+          {opinionItems.map((item: any, index: number) => (
             <AppearingComponent key={index} delay={index * 0.1}>
               <ContentCard className="h-full flex flex-col">
                 <div className="flex items-start">
@@ -107,12 +48,17 @@ const Opinion: React.FC = () => {
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="text-xl font-bold">{item.title}</h3>
                       <span className="text-sm text-muted-foreground whitespace-nowrap ml-2">
-                        {formatDate(item.date)}
+                        {item.date}
                       </span>
                     </div>
-                    <p className="text-muted-foreground mb-4">{item.description}</p>
+                    <p className="text-muted-foreground mb-3">{item.description}</p>
+                    {item.organization && (
+                      <p className="text-sm text-primary mb-3">
+                        {item.organization}
+                      </p>
+                    )}
                     <a 
-                      href={item.link} 
+                      href={item.url} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex items-center text-primary hover:underline mt-auto"
