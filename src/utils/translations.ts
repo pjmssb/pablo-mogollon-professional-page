@@ -138,12 +138,12 @@ export const translations: Translations = {
         description: "Leading cross-functional teams to deliver exceptional results through collaborative environments, strategic thinking, and continuous improvement. Experienced in mentoring teams, facilitating agile workflows, and aligning technical solutions with business objectives.",
       },
       technical: {
-        title: "Technical",
-        description: "Architecting scalable and resilient software systems with a focus on cloud-native solutions, microservices, and DevOps practices. Expert in designing efficient data models, API structures, and implementing robust security measures across the technology stack.",
+        title: "Technical Decisions",
+        description: "I'll design a scalable and resilient software systems architecture, adapted to the reality of your organization and the needs of your business activity.  We always integrate efficient data models, state-of-the-art technologies, and robust security measures throughout the technology stack to ensure the robustness of your systems.",
       },
       product: {
-        title: "Product",
-        description: "Translating business requirements into technical specifications while ensuring product-market fit. Skilled in feature prioritization, roadmap planning, and bridging communication between technical teams and stakeholders to deliver high-quality products that meet user needs.",
+        title: "Digital Product Design",
+        description: "I'll work with you to analyze your business and your customers, translate your business needs into technical specifications, and design the digital products that solve your business problems. I will manage the implementation project to prioritize features, plan roadmaps, and communicate between technical teams and stakeholders to deliver the highest quality products that meet user needs.",
       },
     },
     projects: {
@@ -297,12 +297,12 @@ export const translations: Translations = {
         description: "Puedo ayudarle a crear su equipo técnico con la mejor combinación de talento interno y externo para que disponga de un equipo técnico fuerte que garantice una base tecnológica sólida para sus ideas y su funcionamiento. Además, les formo en las últimas tecnologías y diseño la estructura organizativa que permitirá el crecimiento a largo plazo.",
       },
       technical: {
-        title: "Técnico",
-        description: "Arquitectura de sistemas de software escalables y resilientes con enfoque en soluciones nativas en la nube, microservicios y prácticas DevOps. Experto en diseño de modelos de datos eficientes, estructuras API e implementación de medidas de seguridad robustas en toda la pila tecnológica.",
+        title: "Decisiones técnicas",
+        description: "Diseñaré una arquitectura de sistemas de software escalable y resistente, adaptada a la realidad de su organización y a las necesidades de su actividad empresarial.  Siempre integramos modelos de datos eficientes, tecnologías de vanguardia y medidas de seguridad robustas en toda la pila tecnológica para garantizar la solidez de sus sistemas.",
       },
       product: {
-        title: "Producto",
-        description: "Traducción de requisitos empresariales en especificaciones técnicas garantizando el ajuste producto-mercado. Capacitado en priorización de funcionalidades, planificación de hojas de ruta y comunicación entre equipos técnicos y stakeholders para entregar productos de alta calidad que satisfagan las necesidades de los usuarios.",
+        title: "Diseño de productos digitales",
+        description: "Trabajaré con usted para analizar su negocio y sus clientes, traducir sus necesidades empresariales en especificaciones técnicas y diseñar los productos digitales que resuelvan sus problemas empresariales. Gestionaré el proyecto de implementación para priorizar características, planificar hojas de ruta y comunicarme entre los equipos técnicos y las partes interesadas para ofrecer productos de la más alta calidad que satisfagan las necesidades de los usuarios.",
       },
     },
     projects: {
@@ -456,12 +456,12 @@ export const translations: Translations = {
         description: "Posso ajudá-lo a construir a sua equipa técnica com a melhor combinação de talentos internos e externos, para que tenha uma equipa técnica forte que garanta uma base tecnológica sólida para as suas ideias e operações. Além disso, dou-lhes formação nas mais recentes tecnologias e concebo a estrutura organizacional que permitirá o crescimento a longo prazo.",
       },
       technical: {
-        title: "Técnico",
-        description: "Arquitetura de sistemas de software escaláveis e resilientes com foco em soluções nativas na nuvem, microsserviços e práticas DevOps. Especialista em design de modelos de dados eficientes, estruturas de API e implementação de medidas de segurança robustas em toda a stack tecnológica.",
+        title: "Decisões técnicas",
+        description: "Conceberei uma arquitetura de sistemas de software escalável e resiliente, adaptada à realidade da sua organização e às necessidades da sua atividade.  Integramos sempre modelos de dados eficientes, tecnologias de ponta e medidas de segurança robustas em toda a pilha tecnológica para garantir a robustez dos seus sistemas.",
       },
       product: {
-        title: "Produto",
-        description: "Tradução de requisitos de negócio em especificações técnicas garantindo o ajuste produto-mercado. Especializado em priorização de funcionalidades, planeamento de roadmap e comunicação entre equipas técnicas e stakeholders para entregar produtos de alta qualidade que atendam às necessidades dos utilizadores.",
+        title: "Conceção de produtos digitais",
+        description: "Trabalharei consigo para analisar a sua empresa e os seus clientes, traduzir as suas necessidades empresariais em especificações técnicas e conceber os produtos digitais que resolvem os seus problemas empresariais. Vou gerir o projeto de implementação para dar prioridade às funcionalidades, planear roteiros e comunicar entre as equipas técnicas e as partes interessadas para fornecer produtos da mais alta qualidade que satisfaçam as necessidades dos utilizadores.",
       },
     },
     projects: {
