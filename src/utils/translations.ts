@@ -121,7 +121,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Fractional Chief Technology Officer -fCTO",
-      description: "Technology leader with 18+ years of experience managing distributed teams across global markets. Expert in cloud architecture, data analytics, and software development. Bilingual professional who combines strategic vision with technical expertise to drive digital transformation and build high-performing teams for startups and enterprises.",
+      description: "Technology leader with 18+ years of international experience managing distributed teams. Expert in cloud architecture, project management, software development , and data analytics. Bilingual professional who combines strategic vision with technical expertise to impulse digital transformation and build high-performing teams for startups and enterprises.",
       getInTouch: "Get in Touch",
       learnMore: "Learn More",
     },
@@ -131,11 +131,10 @@ export const translations: Translations = {
       sectionTitle: "Professional Experience",
     },
     skills: {
-      title: "Expertise",
-      subtitle: "A comprehensive overview of my professional capabilities and technical expertise.",
-      downloadCV: "Download CV",
+      title: "Skills",
+      subtitle: "I can help you build your technical team with the best combination of internal and external talent so that you have a strong technical team to ensure a solid technological foundation for your ideas and operation. In addition, I train them in the latest technologies and design the organizational structure that will enable long-term growth.",
       leadership: {
-        title: "Leadership",
+        title: "Team Leadership",
         description: "Leading cross-functional teams to deliver exceptional results through collaborative environments, strategic thinking, and continuous improvement. Experienced in mentoring teams, facilitating agile workflows, and aligning technical solutions with business objectives.",
       },
       technical: {
@@ -280,7 +279,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Director de Tecnología Fraccional -fCTO",
-      description: "Líder tecnológico con más de 18 años de experiencia en la gestión de equipos distribuidos en mercados globales. Experto en arquitectura en la nube, análisis de datos y desarrollo de software. Profesional bilingüe que combina la visión estratégica con la experiencia técnica para impulsar la transformación digital y crear equipos de alto rendimiento para startups y empresas.",
+      description: "Líder tecnológico con más de 18 años de experiencia internacional en gestión de equipos distribuidos. Experto en arquitectura en la nube, gestión de proyectos, desarrollo de software y análisis de datos. Profesional bilingüe que combina la visión estratégica con la experiencia técnica para impulsar la transformación digital y construir equipos de alto rendimiento para startups y empresas.",
       getInTouch: "Contactar",
       learnMore: "Saber más",
     },
@@ -291,11 +290,11 @@ export const translations: Translations = {
     },
     skills: {
       title: "Competencias",
-      subtitle: "Una visión completa de mis capacidades profesionales y experiencia técnica.",
+      subtitle: "Una visión de mis capacidades profesionales y experiencia técnica.",
       downloadCV: "Descargar CV",
       leadership: {
-        title: "Liderazgo",
-        description: "Dirección de equipos multifuncionales para lograr resultados excepcionales a través de entornos colaborativos, pensamiento estratégico y mejora continua. Experiencia en mentoría de equipos, facilitación de flujos de trabajo ágiles y alineación de soluciones técnicas con objetivos empresariales.",
+        title: "Liderazgo de equipos",
+        description: "Puedo ayudarle a crear su equipo técnico con la mejor combinación de talento interno y externo para que disponga de un equipo técnico fuerte que garantice una base tecnológica sólida para sus ideas y su funcionamiento. Además, les formo en las últimas tecnologías y diseño la estructura organizativa que permitirá el crecimiento a largo plazo.",
       },
       technical: {
         title: "Técnico",
@@ -439,7 +438,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Diretor de Tecnologia Fracionário -fCTO",
-      description: "Líder tecnológico com mais de 18 anos de experiência na gestão de equipas distribuídas em mercados globais. Especialista em arquitetura de nuvem, análise de dados e desenvolvimento de software. Profissional bilingue que combina visão estratégica com conhecimentos técnicos para impulsionar a transformação digital e criar equipas de elevado desempenho para startups e empresas.",
+      description: "Líder tecnológico com mais de 18 anos de experiência internacional na gestão de equipas distribuídas. Especialista em arquitetura de nuvem, gestão de projectos, desenvolvimento de software e análise de dados. Profissional bilingue que combina visão estratégica com conhecimentos técnicos para impulsionar a transformação digital e construir equipas de alto desempenho para startups e empresas.",
       getInTouch: "Contactar",
       learnMore: "Saber mais",
     },
@@ -449,12 +448,12 @@ export const translations: Translations = {
       sectionTitle: "Experiência Profissional",
     },
     skills: {
-      title: "Especialização",
-      subtitle: "Uma visão abrangente das minhas capacidades profissionais e experiência técnica.",
+      title: "Competências",
+      subtitle: "Uma visão das minhas capacidades profissionais e experiência técnica.",
       downloadCV: "Baixar CV",
       leadership: {
-        title: "Liderança",
-        description: "Liderança de equipas multifuncionais para entregar resultados excepcionais através de ambientes colaborativos, pensamento estratégico e melhoria contínua. Experiente em mentoria de equipas, facilitação de fluxos de trabalho ágeis e alinhamento de soluções técnicas com objetivos de negócio.",
+        title: "Liderança da equipa",
+        description: "Posso ajudá-lo a construir a sua equipa técnica com a melhor combinação de talentos internos e externos, para que tenha uma equipa técnica forte que garanta uma base tecnológica sólida para as suas ideias e operações. Além disso, dou-lhes formação nas mais recentes tecnologias e concebo a estrutura organizacional que permitirá o crescimento a longo prazo.",
       },
       technical: {
         title: "Técnico",
