@@ -151,20 +151,20 @@ export const translations: Translations = {
       title: "Projects",
       description: "Here I'll be adding links to experiments and proof of concept projects I work to understand technologies and their implementation.",
       placeholder1: {
-        title: "AI Prototype",
-        description: "Experimenting with natural language processing and machine learning",
+        title: "SmartVoting 2.0",
+        description: "New versión fo the digital democracy platform supporting bigger voting processes, new business lines, and international expansion. Main Technologies: AWS DynamoDB, Lambda Functions",
       },
       placeholder2: {
-        title: "Cloud Architecture",
-        description: "Scalable systems design with modern cloud services",
+        title: "Professional Website",
+        description: "This very Website developed with AI tools like Lovable and MS Copilot",
       },
       placeholder3: {
-        title: "IoT Dashboard",
-        description: "Real-time monitoring for connected devices",
+        title: "MiasModa new functionality",
+        description: "New theme for fashion on-line store MiasModa.cl and integration of commercial apps and ad-hoc developed software. Main Technologies: LLMs, no-code tool n8n, Shopify, Instagram",
       },
       placeholder4: {
-        title: "Web3 Integration",
-        description: "Exploring blockchain and decentralized applications",
+        title: "SmartVoting 1.0",
+        description: "First version of a digital democracy platform for Chilean market. Main technologies: AWS RDS, EC2, API Gateway",
       },
     },
     fcto: {
@@ -310,20 +310,20 @@ export const translations: Translations = {
       title: "Proyectos",
       description: "Aquí iré añadiendo enlaces a experimentos y proyectos de prueba de concepto en los que trabajo para entender tecnologías y su implementación.",
       placeholder1: {
-        title: "Prototipo de IA",
-        description: "Experimentando con procesamiento de lenguaje natural y aprendizaje automático",
+        title: "SmartVoting 2.0",
+        description: "ueva versión de la plataforma de democracia digital que soporta mayores procesos de votación, nuevas líneas de negocio y expansión internacional. Tecnologías principales: AWS DynamoDB, Lambda Functions",
       },
       placeholder2: {
-        title: "Arquitectura Cloud",
-        description: "Diseño de sistemas escalables con servicios cloud modernos",
+        title: "Sitio web profesional",
+        description: "Este mismo Sitio Web desarrollado con herramientas de IA como Lovable y MS Copilot",
       },
       placeholder3: {
-        title: "Dashboard IoT",
-        description: "Monitorización en tiempo real para dispositivos conectados",
+        title: "Nueva funcionalidad de MiasModa",
+        description: "Nuevo tema para tienda on-line de moda MiasModa.cl e integración de apps comerciales y software desarrollado ad-hoc. Tecnologías principales: LLMs, herramienta no-code n8n, Shopify, Instagram.",
       },
       placeholder4: {
-        title: "Integración Web3",
-        description: "Explorando blockchain y aplicaciones descentralizadas",
+        title: "SmartVoting 1.0",
+        description: "Primera versión de una plataforma de democracia digital para el mercado chileno. Tecnologías principales: AWS RDS, EC2, API Gateway.",
       },
     },
     fcto: {
@@ -469,20 +469,20 @@ export const translations: Translations = {
       title: "Projetos",
       description: "Aqui adicionarei links para experimentos e projetos de prova de conceito nos quais trabalho para entender tecnologias e sua implementação.",
       placeholder1: {
-        title: "Protótipo de IA",
-        description: "Experimentando com processamento de linguagem natural e aprendizado de máquina",
+        title: "SmartVoting 2.0",
+        description: "Nova versão da plataforma de democracia digital que suporta processos de votação maiores, novas linhas de negócio e expansão internacional. Principais tecnologias: AWS DynamoDB, Lambda Functions.",
       },
       placeholder2: {
-        title: "Arquitetura Cloud",
-        description: "Design de sistemas escaláveis com serviços de nuvem modernos",
+        title: "Site profissional ",
+        description: "Este mesmo Web site desenvolvido com ferramentas de IA como Lovable e MS Copilot.",
       },
       placeholder3: {
-        title: "Dashboard IoT",
-        description: "Monitoramento em tempo real para dispositivos conectados",
+        title: "Nova funcionalidade do MiasModa",
+        description: "Novo tema para a loja on-line de moda MiasModa.cl e integração de aplicações comerciais e software desenvolvido ad-hoc. Principais tecnologias: LLMs, ferramenta sem código n8n, Shopify, Instagram.",
       },
       placeholder4: {
-        title: "Integração Web3",
-        description: "Explorando blockchain e aplicações descentralizadas",
+        title: "SmartVoting 1.0",
+        description: "Primeira versão de uma plataforma de democracia digital para o mercado chileno. Principais tecnologias: AWS RDS, EC2, API Gateway",
       },
     },
     fcto: {

@@ -39,22 +39,22 @@ const Projects: React.FC = () => {
     {
       title: t('projects.placeholder1.title'),
       description: t('projects.placeholder1.description'),
-      imageSrc: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=500&h=350&fit=crop"
+      imageSrc: "/project_images/smartvoting2.png"
     },
     {
       title: t('projects.placeholder2.title'),
       description: t('projects.placeholder2.description'),
-      imageSrc: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=500&h=350&fit=crop"
+      imageSrc: "/project_images/fcto.jpg"
     },
     {
       title: t('projects.placeholder3.title'),
       description: t('projects.placeholder3.description'),
-      imageSrc: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&h=350&fit=crop"
+      imageSrc: "/project_images/miasmoda.jpg"
     },
     {
       title: t('projects.placeholder4.title'),
       description: t('projects.placeholder4.description'),
-      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=350&fit=crop"
+      imageSrc: "/project_images/smartvoting1.jpg"
     }
   ];
   
