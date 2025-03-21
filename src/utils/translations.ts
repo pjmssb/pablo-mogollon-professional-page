@@ -121,7 +121,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Fractional Chief Technology Officer -fCTO",
-      description: "Technology leader with 18+ years of international experience managing distributed teams. Expert in cloud architecture, project management, software development , and data analytics. Bilingual professional who combines strategic vision with technical expertise to impulse digital transformation and build high-performing teams for startups and enterprises.",
+      description: "Technology leader with 18+ years of international experience managing distributed teams. Expert in cloud architecture, project management, software development, and data analytics. Bilingual professional who combines strategic vision with technical expertise to drive digital transformation and build high-performing teams for startups and enterprises.",
       getInTouch: "Get in Touch",
       learnMore: "Learn More",
     },
@@ -152,11 +152,11 @@ export const translations: Translations = {
       description: "Here I'll be adding links to experiments and proof of concept projects I work to understand technologies and their implementation.",
       placeholder1: {
         title: "SmartVoting 2.0",
-        description: "New versión fo the digital democracy platform supporting bigger voting processes, new business lines, and international expansion. Main Technologies: AWS DynamoDB, Lambda Functions",
+        description: "New version of the digital democracy platform supporting bigger voting processes, new business lines, and international expansion. Main Technologies: AWS DynamoDB, Lambda Functions.",
       },
       placeholder2: {
         title: "Professional Website",
-        description: "This very Website developed with AI tools like Lovable and MS Copilot",
+        description: "This website developed with AI tools like Lovable and MS Copilot.",
       },
       placeholder3: {
         title: "MiasModa new functionality",
@@ -311,7 +311,7 @@ export const translations: Translations = {
       description: "Aquí iré añadiendo enlaces a experimentos y proyectos de prueba de concepto en los que trabajo para entender tecnologías y su implementación.",
       placeholder1: {
         title: "SmartVoting 2.0",
-        description: "ueva versión de la plataforma de democracia digital que soporta mayores procesos de votación, nuevas líneas de negocio y expansión internacional. Tecnologías principales: AWS DynamoDB, Lambda Functions",
+        description: "Nueva versión de la plataforma de democracia digital que soporta mayores procesos de votación, nuevas líneas de negocio y expansión internacional. Tecnologías principales: AWS DynamoDB, Lambda Functions.",
       },
       placeholder2: {
         title: "Sitio web profesional",
@@ -438,7 +438,7 @@ export const translations: Translations = {
     },
     hero: {
       role: "Diretor de Tecnologia Fracionário -fCTO",
-      description: "Líder tecnológico com mais de 18 anos de experiência internacional na gestão de equipas distribuídas. Especialista em arquitetura de nuvem, gestão de projectos, desenvolvimento de software e análise de dados. Profissional bilingue que combina visão estratégica com conhecimentos técnicos para impulsionar a transformação digital e construir equipas de alto desempenho para startups e empresas.",
+      description: "Líder tecnológico com mais de 18 anos de experiência internacional na gestão de equipas distribuídas. Especialista em arquitetura de nuvem, gestão de projetos, desenvolvimento de software e análise de dados. Profissional bilingue que combina visão estratégica com conhecimentos técnicos para impulsionar a transformação digital e construir equipas de alto desempenho para startups e empresas.",
       getInTouch: "Contactar",
       learnMore: "Saber mais",
     },
@@ -473,7 +473,7 @@ export const translations: Translations = {
         description: "Nova versão da plataforma de democracia digital que suporta processos de votação maiores, novas linhas de negócio e expansão internacional. Principais tecnologias: AWS DynamoDB, Lambda Functions.",
       },
       placeholder2: {
-        title: "Site profissional ",
+        title: "Site profissional",
         description: "Este mesmo Web site desenvolvido com ferramentas de IA como Lovable e MS Copilot.",
       },
       placeholder3: {
