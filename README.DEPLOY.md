@@ -22,8 +22,7 @@ This guide provides instructions for deploying the Fractional CTO website to Git
 3. Initialize git repository (first time only):
    ```bash
    git init
-   ```
-
+  
 4. Create CNAME file for custom domain:
    ```bash
    echo pablomogollon.tech > CNAME
@@ -31,7 +30,7 @@ This guide provides instructions for deploying the Fractional CTO website to Git
 
 5. Set up GitHub repository connection (first time only):
    ```bash
-   git remote add origin https://github.com/pjmssb/pjmssb.github.io.git
+   git remote add origin https://github.com/pjmssb/pjmssb.github.io.gitcommit - "robot 
    ```
 
 6. Deploy to GitHub Pages:
