@@ -156,7 +156,7 @@ export const translations: Translations = {
       },
       placeholder2: {
         title: "Professional Website",
-        description: "This website developed with AI tools like Lovable and MS Copilot.",
+        description: "This website developed with AI tools like Lovable and MS Copilot. Main technologies: LLMs, Vite, node.js",
       },
       placeholder3: {
         title: "MiasModa new functionality",
