@@ -32,21 +32,13 @@ const Contact: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">{t('contact.email')}</p>
-                    <p className="font-medium">cto@pablomogollon.tech</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">{t('contact.location')}</p>
                     <p className="font-medium">Braga, Portugal</p>
+                    <p className="font-medium">Santiago, Chile</p>
+                    <p className="font-medium">Montería, Colombia</p>
                   </div>
                 </div>
               </div>
@@ -58,46 +50,46 @@ const Contact: React.FC = () => {
                     href="https://www.linkedin.com/in/pablomogollon/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                     aria-label="LinkedIn"
                   >
-                    <Linkedin className="w-5 h-5" />
+                    <Linkedin className="w-10 h-10" />
                   </a>
                   <a 
                     href="https://github.com/pjmssb" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                     aria-label="GitHub"
                   >
-                    <Github className="w-5 h-5" />
+                    <Github className="w-10 h-10" />
                   </a>
                   <a 
                     href="https://x.com/pjmssb" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                     aria-label="X (Twitter)"
                   >
-                    <Twitter className="w-5 h-5" />
+                    <Twitter className="w-10 h-10" />
                   </a>
                   <a 
                     href="https://www.facebook.com/profile.php?id=61572886453330" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                     aria-label="Facebook"
                   >
-                    <Facebook className="w-5 h-5" />
+                    <Facebook className="w-10 h-10" />
                   </a>
                   <a 
                     href="https://studio.youtube.com/channel/UCb1fx6UaF00Kk3igynmaNFg/videos/upload" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                    className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                     aria-label="YouTube"
                   >
-                    <Youtube className="w-5 h-5" />
+                    <Youtube className="w-10 h-10" />
                   </a>
                 </div>
               </div>
