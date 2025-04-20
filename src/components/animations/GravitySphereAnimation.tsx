@@ -1,7 +1,10 @@
-import React, { useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from 'react';
+import { CanvasFallback } from './CanvasFallback';
 
-const GravitySphereAnimation: React.FC = () => {
+export const GravitySphereAnimation: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationFrameRef = useRef<number>();
+  const [contextFailed, setContextFailed] = useState<boolean>(false);
   const universalColors = {
     sphere: "rgba(125, 125, 255, 0.35)", // Mid-tone blue with balanced opacity
     dot: (opacity: number) => `rgba(147, 112, 219, ${opacity})` // Light purple (works in both modes)
@@ -9,10 +12,16 @@ const GravitySphereAnimation: React.FC = () => {
   
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      setContextFailed(true);
+      return;
+    }
     
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      setContextFailed(true);
+      return;
+    }
     
     // Set canvas to full screen
     canvas.width = window.innerWidth;
@@ -140,7 +149,8 @@ const GravitySphereAnimation: React.FC = () => {
       ctx.fillStyle = gradient;
       ctx.fill();
       
-      requestAnimationFrame(update);
+      // Store the animation frame ID for cleanup
+      animationFrameRef.current = requestAnimationFrame(update);
     };
     
     const handleResize = () => {
@@ -149,12 +159,21 @@ const GravitySphereAnimation: React.FC = () => {
     };
     
     window.addEventListener("resize", handleResize);
-    update();
+    // Start the animation and store the ID
+    animationFrameRef.current = requestAnimationFrame(update);
     
     return () => {
       window.removeEventListener("resize", handleResize);
+      // Cancel any ongoing animation frame on unmount
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
     };
   }, []);
+  
+  if (contextFailed) {
+    return <CanvasFallback message="Unable to render Gravity Sphere animation" />;
+  }
   
   return (
     <canvas 
@@ -164,4 +183,5 @@ const GravitySphereAnimation: React.FC = () => {
   );
 };
 
-export default GravitySphereAnimation;
+// For backwards compatibility
+export const GravitySphere = GravitySphereAnimation;

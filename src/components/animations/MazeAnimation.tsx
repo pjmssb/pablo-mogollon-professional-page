@@ -1,141 +1,196 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { CanvasFallback } from './CanvasFallback';
 
-import React, { useRef, useEffect } from "react";
-
-const MazeAnimation: React.FC = () => {
+export const MazeAnimation: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
+  const animationFrameRef = useRef<number>();
+  const [contextFailed, setContextFailed] = useState<boolean>(false);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Check if dark mode is active
+    const checkDarkMode = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      setIsDarkMode(isDark);
+    };
+    
+    // Initial check
+    checkDarkMode();
+    
+    // Set up a MutationObserver to detect theme changes
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.attributeName === 'class') {
+          checkDarkMode();
+        }
+      });
+    });
+    
+    observer.observe(document.documentElement, { attributes: true });
+    
+    // Clean up observer on unmount
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      setContextFailed(true);
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      setContextFailed(true);
+      return;
+    }
+
+    // Set canvas size
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
     
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    
-    // Set canvas to full screen
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    // Maze generation parameters
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Maze properties
     const cellSize = 40;
-    const cols = Math.ceil(canvas.width / cellSize);
     const rows = Math.ceil(canvas.height / cellSize);
-    const grid: { visited: boolean }[][] = [];
-    const stack: { x: number, y: number }[] = [];
+    const cols = Math.ceil(canvas.width / cellSize);
     
-    // Initialize grid
-    for (let y = 0; y < rows; y++) {
-      grid[y] = [];
-      for (let x = 0; x < cols; x++) {
-        grid[y][x] = { visited: false };
+    // Create a maze grid data structure
+    let mazeGrid = Array(rows).fill(null).map(() => 
+      Array(cols).fill(null).map(() => ({
+        drawDiagonal1: false, // top-left to bottom-right
+        drawDiagonal2: false, // top-right to bottom-left
+        active: false
+      }))
+    );
+    
+    // Generate initial maze pattern (non-animated)
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < cols; j++) {
+        mazeGrid[i][j] = {
+          drawDiagonal1: Math.random() > 0.5,
+          drawDiagonal2: Math.random() > 0.5,
+          active: false
+        };
       }
     }
     
-    // Starting point
-    let currentCell = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-    grid[currentCell.y][currentCell.x].visited = true;
-    stack.push(currentCell);
+    // Initialize cells to animate (start with none active)
+    let activeCells = 0;
+    const maxActiveCells = Math.floor((rows * cols) * 0.02); // Reduced from 5% to 2% of cells active at once
+    const animationSpeed = 500; // Increased from 120ms to 500ms between updates (much slower animation)
+    let lastUpdateTime = 0;
     
-    const getNeighbors = (x: number, y: number) => {
-      const neighbors = [];
-      
-      // Check in all 4 directions
-      if (y > 0 && !grid[y-1][x].visited) neighbors.push({ x, y: y-1, dir: "up" });
-      if (x < cols-1 && !grid[y][x+1].visited) neighbors.push({ x: x+1, y, dir: "right" });
-      if (y < rows-1 && !grid[y+1][x].visited) neighbors.push({ x, y: y+1, dir: "down" });
-      if (x > 0 && !grid[y][x-1].visited) neighbors.push({ x: x-1, y, dir: "left" });
-      
-      if (neighbors.length > 0) {
-        const randomIndex = Math.floor(Math.random() * neighbors.length);
-        return neighbors[randomIndex];
-      }
-      return null;
-    };
-    
-    const drawMaze = () => {
+    const drawMaze = (timestamp: number) => {
+      // Clear canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "rgba(200, 200, 255, 0.1)";
+      
+      // Adjust stroke color based on theme
+      ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.4)';
       ctx.lineWidth = 2;
       
       // Draw the maze
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          if (grid[y][x].visited) {
-            const posX = x * cellSize;
-            const posY = y * cellSize;
-            
-            // Draw cell
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+          const cell = mazeGrid[i][j];
+          const x = j * cellSize;
+          const y = i * cellSize;
+          
+          // Draw diagonal lines if they exist
+          if (cell.drawDiagonal1) {
             ctx.beginPath();
-            ctx.rect(posX, posY, cellSize, cellSize);
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + cellSize, y + cellSize);
             ctx.stroke();
+          }
+          
+          if (cell.drawDiagonal2) {
+            ctx.beginPath();
+            ctx.moveTo(x + cellSize, y);
+            ctx.lineTo(x, y + cellSize);
+            ctx.stroke();
+          }
+          
+          // Highlight active cells with a slightly different color
+          if (cell.active) {
+            ctx.strokeStyle = isDarkMode ? 'rgba(200, 200, 255, 0.6)' : 'rgba(100, 100, 200, 0.6)';
+            if (cell.drawDiagonal1) {
+              ctx.beginPath();
+              ctx.moveTo(x, y);
+              ctx.lineTo(x + cellSize, y + cellSize);
+              ctx.stroke();
+            }
+            if (cell.drawDiagonal2) {
+              ctx.beginPath();
+              ctx.moveTo(x + cellSize, y);
+              ctx.lineTo(x, y + cellSize);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.4)' : 'rgba(0, 0, 0, 0.4)';
           }
         }
       }
       
-      // Highlight current cell
-      if (currentCell) {
-        ctx.fillStyle = "rgba(100, 100, 255, 0.05)";
-        ctx.fillRect(
-          currentCell.x * cellSize,
-          currentCell.y * cellSize,
-          cellSize,
-          cellSize
-        );
-      }
-    };
-    
-    const generateMaze = () => {
-      if (stack.length > 0) {
-        currentCell = stack[stack.length - 1];
-        const neighbor = getNeighbors(currentCell.x, currentCell.y);
-        
-        if (neighbor) {
-          grid[neighbor.y][neighbor.x].visited = true;
-          stack.push(neighbor);
-        } else {
-          stack.pop();
-        }
-        drawMaze();
-        requestAnimationFrame(generateMaze);
-      } else {
-        // Restart maze generation when complete
-        setTimeout(() => {
-          // Reset grid
-          for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-              grid[y][x].visited = false;
+      // Update active cells at the specified interval
+      if (timestamp - lastUpdateTime > animationSpeed) {
+        // Reset currently active cells
+        for (let i = 0; i < rows; i++) {
+          for (let j = 0; j < cols; j++) {
+            if (mazeGrid[i][j].active) {
+              mazeGrid[i][j].active = false;
+              
+              // Randomly change the pattern (reduced probability)
+              if (Math.random() > 0.85) { // Reduced from 30% to 15% chance to change
+                mazeGrid[i][j].drawDiagonal1 = Math.random() > 0.5;
+                mazeGrid[i][j].drawDiagonal2 = Math.random() > 0.5;
+              }
             }
           }
+        }
+        
+        // Activate new random cells
+        activeCells = 0;
+        while (activeCells < maxActiveCells) {
+          const i = Math.floor(Math.random() * rows);
+          const j = Math.floor(Math.random() * cols);
           
-          // New starting point
-          currentCell = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-          grid[currentCell.y][currentCell.x].visited = true;
-          stack.push(currentCell);
-          
-          generateMaze();
-        }, 2000);
+          if (!mazeGrid[i][j].active) {
+            mazeGrid[i][j].active = true;
+            activeCells++;
+          }
+        }
+        
+        lastUpdateTime = timestamp;
+      }
+      
+      // Schedule next frame
+      animationFrameRef.current = requestAnimationFrame(drawMaze);
+    };
+    
+    // Start animation
+    animationFrameRef.current = requestAnimationFrame(drawMaze);
+    
+    // Cleanup
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
       }
     };
-    
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      drawMaze();
-    };
-    
-    window.addEventListener("resize", handleResize);
-    generateMaze();
-    
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-  
+  }, [isDarkMode]); // Re-run effect when dark mode changes
+
+  if (contextFailed) {
+    return <CanvasFallback message="Unable to render Maze animation" />;
+  }
+
   return (
-    <canvas 
-      ref={canvasRef} 
+    <canvas
+      ref={canvasRef}
       className="fixed top-0 left-0 w-full h-full -z-10"
     />
   );
 };
-
-export default MazeAnimation;

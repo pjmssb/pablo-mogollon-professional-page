@@ -18,7 +18,7 @@ const Hero: React.FC = () => {
 
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          <div className="space-y-6 text-center lg:text-left">
+          <div className="space-y-6 text-center lg:text-left relative p-6 rounded-xl bg-background/85 backdrop-blur-sm shadow-sm">
             <AppearingComponent animation="fade-in-up" delay={100}>
               <span className="inline-block px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full mb-2">
                 {t('hero.role')}
@@ -26,13 +26,13 @@ const Hero: React.FC = () => {
             </AppearingComponent>
             
             <AppearingComponent animation="fade-in-up" delay={200}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight leading-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight leading-tight text-foreground">
                 Pablo <span className="text-primary">Mogollón</span>
               </h1>
             </AppearingComponent>
             
             <AppearingComponent animation="fade-in-up" delay={300}>
-              <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
+              <p className="text-lg sm:text-xl text-foreground/90 max-w-2xl mx-auto lg:mx-0">
                 {t('hero.description')}
               </p>
             </AppearingComponent>

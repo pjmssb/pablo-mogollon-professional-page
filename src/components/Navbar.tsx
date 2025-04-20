@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -6,7 +5,7 @@ import ContentCard from "./ContentCard";
 import { useIsMobile } from "@/hooks/use-mobile";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/context/LanguageContext";
-import AnimationSwitcher from "./AnimationSwitcher";
+import { AnimationSwitcher } from "@/components/AnimationSwitcher";
 import {
   NavigationMenu,
   NavigationMenuContent,
