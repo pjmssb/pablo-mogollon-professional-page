@@ -34,6 +34,7 @@ export const AttractingSpheresAnimation: React.FC = () => {
       radius: number;
       mass: number;
       color: string;
+      boosted?: boolean; // Add this property
     }[] = [];
     
     // Create spheres with random positions and velocities
@@ -52,6 +53,57 @@ export const AttractingSpheresAnimation: React.FC = () => {
         color: `hsla(${randomHue}, 70%, 70%, 0.3)`
       });
     }
+
+    // Function to boost a random sphere
+    const boostRandomSphere = () => {
+      const randomIndex = Math.floor(Math.random() * spheres.length);
+      const sphere = spheres[randomIndex];
+      
+      // Reset any previously boosted spheres
+      spheres.forEach(s => s.boosted = false);
+      
+      // Boost the selected sphere
+      sphere.boosted = true;
+      sphere.vx *= 3;
+      sphere.vy *= 3;
+      sphere.color = `hsla(${Math.floor(Math.random() * 360)}, 100%, 50%, 0.5)`;
+      
+      // Reset the boost after 2 seconds
+      setTimeout(() => {
+        if (sphere.boosted) {
+          sphere.vx /= 3;
+          sphere.vy /= 3;
+          sphere.boosted = false;
+          sphere.color = `hsla(${Math.floor(Math.random() * 360)}, 70%, 70%, 0.3)`;
+        }
+      }, 2000);
+    };
+
+    // Function to boost all spheres
+    const boostAllSpheres = () => {
+      spheres.forEach(sphere => {
+        // Boost the sphere
+        sphere.vx *= 2;
+        sphere.vy *= 2;
+        sphere.boosted = true;
+        sphere.color = `hsla(${Math.floor(Math.random() * 360)}, 100%, 50%, 0.5)`;
+      });
+      
+      // Reset the boost after 2 seconds
+      setTimeout(() => {
+        spheres.forEach(sphere => {
+          if (sphere.boosted) {
+            sphere.vx /= 2;
+            sphere.vy /= 2;
+            sphere.boosted = false;
+            sphere.color = `hsla(${Math.floor(Math.random() * 360)}, 70%, 70%, 0.3)`;
+          }
+        });
+      }, 2000);
+    };
+
+    // Set up the interval for boosting - changed to 15000ms (15 seconds)
+    const boostInterval = setInterval(boostAllSpheres, 15000);
     
     const update = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -115,15 +167,16 @@ export const AttractingSpheresAnimation: React.FC = () => {
         ctx.fill();
         
         // Draw subtle glow
+        const glowRadius = sphere.boosted ? sphere.radius * 3 : sphere.radius * 2;
         const gradient = ctx.createRadialGradient(
           sphere.x, sphere.y, sphere.radius * 0.5,
-          sphere.x, sphere.y, sphere.radius * 2
+          sphere.x, sphere.y, glowRadius
         );
         gradient.addColorStop(0, sphere.color);
         gradient.addColorStop(1, "transparent");
         
         ctx.beginPath();
-        ctx.arc(sphere.x, sphere.y, sphere.radius * 2, 0, Math.PI * 2);
+        ctx.arc(sphere.x, sphere.y, glowRadius, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
         ctx.fill();
       }
@@ -143,6 +196,7 @@ export const AttractingSpheresAnimation: React.FC = () => {
     
     return () => {
       window.removeEventListener("resize", handleResize);
+      clearInterval(boostInterval); // Clean up the interval
       // Cancel any ongoing animation frame on unmount
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
