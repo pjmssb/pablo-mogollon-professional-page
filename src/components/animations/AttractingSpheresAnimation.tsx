@@ -23,9 +23,15 @@ export const AttractingSpheresAnimation: React.FC = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     
-    // Physics parameters - Increased gravity from 10.0 to 25.0
+    // Physics parameters
     const G = 25.0; // Gravitational constant - increased for stronger attraction
     const sphereCount = 8;
+    const centerAttractor = {
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      mass: 10, // Mass of M/2
+      radius: 5, // Small visible radius for the attractor
+    };
     const spheres: {
       x: number;
       y: number;
@@ -108,6 +114,41 @@ export const AttractingSpheresAnimation: React.FC = () => {
     const update = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
+      // Draw center attractor
+      ctx.beginPath();
+      ctx.arc(centerAttractor.x, centerAttractor.y, centerAttractor.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.fill();
+
+      // Draw subtle glow for attractor
+      const attractorGlow = ctx.createRadialGradient(
+        centerAttractor.x, centerAttractor.y, centerAttractor.radius,
+        centerAttractor.x, centerAttractor.y, centerAttractor.radius * 4
+      );
+      attractorGlow.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+      attractorGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = attractorGlow;
+      ctx.fill();
+      
+      // Apply forces between spheres and center attractor
+      for (const sphere of spheres) {
+        const dx = centerAttractor.x - sphere.x;
+        const dy = centerAttractor.y - sphere.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance > 0) {
+          const directionX = dx / distance;
+          const directionY = dy / distance;
+          
+          // Calculate attraction force to center
+          const force = (G * centerAttractor.mass * sphere.mass) / (distance * distance);
+          
+          // Apply force from center attractor
+          sphere.vx += force * directionX / sphere.mass;
+          sphere.vy += force * directionY / sphere.mass;
+        }
+      }
+
       // Apply forces between spheres
       for (let i = 0; i < spheres.length; i++) {
         for (let j = i + 1; j < spheres.length; j++) {
@@ -188,6 +229,9 @@ export const AttractingSpheresAnimation: React.FC = () => {
     const handleResize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      // Update center attractor position on resize
+      centerAttractor.x = canvas.width / 2;
+      centerAttractor.y = canvas.height / 2;
     };
     
     window.addEventListener("resize", handleResize);
