@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import AppearingComponent from "./AppearingComponent";
@@ -55,6 +54,11 @@ const Projects: React.FC = () => {
       title: t('projects.placeholder4.title'),
       description: t('projects.placeholder4.description'),
       imageSrc: "/project_images/smartvoting1.jpg"
+    },
+    {
+      title: t('projects.automaticCatalog.title'),
+      description: t('projects.automaticCatalog.description'),
+      imageSrc: "/project_images/Catalogo_Automatico.jpg"
     }
   ];
   

@@ -56,6 +56,11 @@ type Translation = {
       title: string;
       description: string;
     };
+    automaticCatalog?: {
+      title: string;
+      description: string;
+      image: string;
+    };
   };
   fcto: {
     title: string;
@@ -165,6 +170,11 @@ export const translations: Translations = {
       placeholder4: {
         title: "SmartVoting 1.0",
         description: "First version of a digital democracy platform for Chilean market. Main technologies: AWS RDS, EC2, API Gateway",
+      },
+      automaticCatalog: {
+        title: "Mias Moda - Automatic Fashion Catalog generation",
+        description: "A small and efficient process to download all the product variant pictures from the Mias Moda online store and create the catalog cards they share with customers. Before it was hours of designer time, now it takes less than a minute.",
+        image: "/project_images/Catalogo_Automatico.jpg",
       },
     },
     fcto: {
@@ -325,6 +335,11 @@ export const translations: Translations = {
         title: "SmartVoting 1.0",
         description: "Primera versión de una plataforma de democracia digital para el mercado chileno. Tecnologías principales: AWS RDS, EC2, API Gateway.",
       },
+      automaticCatalog: {
+        title: "Mias Moda - Generación Automática de Catálogo de Moda",
+        description: "Un proceso pequeño y eficiente para descargar todas las imágenes de variantes de productos de la tienda en línea de Mias Moda y crear las tarjetas de catálogo que comparten con los clientes. Antes eran horas de tiempo de diseñador, ahora toma menos de un minuto.",
+        image: "/project_images/Catalogo_Automatico.jpg",
+      },
     },
     fcto: {
       title: "Liderazgo tecnológico a medida",
@@ -483,6 +498,11 @@ export const translations: Translations = {
       placeholder4: {
         title: "SmartVoting 1.0",
         description: "Primeira versão de uma plataforma de democracia digital para o mercado chileno. Principais tecnologias: AWS RDS, EC2, API Gateway",
+      },
+      automaticCatalog: {
+        title: "Mias Moda - Geração Automática de Catálogo de Moda",
+        description: "Um processo pequeno e eficiente para baixar todas as imagens de variantes de produtos da loja online Mias Moda e criar os cartões de catálogo que eles compartilham com os clientes. Antes eram horas de tempo do designer, agora leva menos de um minuto.",
+        image: "/project_images/Catalogo_Automatico.jpg",
       },
     },
     fcto: {
