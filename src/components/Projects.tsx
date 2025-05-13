@@ -3,15 +3,17 @@ import { useLanguage } from "@/context/LanguageContext";
 import AppearingComponent from "./AppearingComponent";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import BlurImage from "./BlurImage";
+import { Github } from "lucide-react";
 
 type ProjectCardProps = {
   title: string;
   description: string;
   imageSrc: string;
   delay?: number;
+  githubUrl?: string;
 };
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, imageSrc, delay = 0 }) => {
+const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, imageSrc, delay = 0, githubUrl }) => {
   return (
     <AppearingComponent animation="fade-in-up" delay={delay}>
       <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow border-border">
@@ -23,7 +25,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, imageSrc,
           />
         </div>
         <CardHeader className="p-4">
-          <CardTitle className="text-lg">{title}</CardTitle>
+          <CardTitle className="text-lg flex items-center justify-between">
+            {title}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary hover:bg-primary hover:text-white transition-colors"
+                aria-label="View on GitHub"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+            )}
+          </CardTitle>
           <CardDescription className="line-clamp-2">{description}</CardDescription>
         </CardHeader>
       </Card>
@@ -58,7 +73,8 @@ const Projects: React.FC = () => {
     {
       title: t('projects.automaticCatalog.title'),
       description: t('projects.automaticCatalog.description'),
-      imageSrc: "/project_images/Catalogo_Automatico.jpg"
+      imageSrc: "/project_images/Catalogo_Automatico.jpg",
+      githubUrl: "https://github.com/pjmssb/MiasModa_Catalogo/"
     }
   ];
   
@@ -86,6 +102,7 @@ const Projects: React.FC = () => {
               title={project.title}
               description={project.description}
               imageSrc={project.imageSrc}
+              githubUrl={project.githubUrl}
               delay={index * 100}
             />
           ))}
