@@ -95,6 +95,7 @@ type Translation = {
     maze: string;
     attractingSpheres: string;
     gravitySphere: string;
+    gameOfLife?: string;
   };
   opinion: {
     title: string;
@@ -210,6 +211,7 @@ export const translations: Translations = {
       maze: "Maze Pattern",
       attractingSpheres: "Attracting Spheres",
       gravitySphere: "Gravity Sphere",
+      gameOfLife: "Game of Life",
     },
     opinion: {
       title: "Opinion",
@@ -374,6 +376,7 @@ export const translations: Translations = {
       maze: "Patrón Laberinto",
       attractingSpheres: "Esferas Atractivas",
       gravitySphere: "Esfera Gravitatoria",
+      gameOfLife: "Juego de la Vida",
     },
     opinion: {
       title: "Opinión",
@@ -538,6 +541,7 @@ export const translations: Translations = {
       maze: "Padrão Labirinto",
       attractingSpheres: "Esferas Atraentes",
       gravitySphere: "Esfera Gravitacional",
+      gameOfLife: "Jogo da Vida",
     },
     opinion: {
       title: "Opinião",

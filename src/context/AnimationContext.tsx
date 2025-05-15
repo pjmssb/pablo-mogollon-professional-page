@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 
-type AnimationType = "maze" | "attractingSpheres" | "gravitySphere" | "pacmanMaze";
+type AnimationType = "maze" | "attractingSpheres" | "gravitySphere" | "gameOfLife";
 
 interface AnimationContextType {
   animationType: AnimationType;
@@ -18,7 +18,7 @@ export const useAnimation = () => {
 };
 
 export const AnimationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const animations: AnimationType[] = ["maze", "attractingSpheres", "gravitySphere", "pacmanMaze"];
+  const animations: AnimationType[] = ["maze", "attractingSpheres", "gravitySphere", "gameOfLife"];
   
   const [animationType, setAnimationType] = useState<AnimationType>(() => {
     const randomIndex = Math.floor(Math.random() * animations.length);

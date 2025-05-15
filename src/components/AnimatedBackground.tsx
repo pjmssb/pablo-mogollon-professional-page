@@ -3,6 +3,7 @@ import { useAnimation } from "@/context/AnimationContext";
 import { MazeAnimation } from "./animations/MazeAnimation";
 import { AttractingSpheresAnimation } from "./animations/AttractingSpheresAnimation";
 import { GravitySphereAnimation } from "./animations/GravitySphereAnimation";
+import { GameOfLifeAnimation } from "./animations/GameOfLifeAnimation";
 import AnimationErrorBoundary from "./error/AnimationErrorBoundary";
 
 const AnimatedBackground: React.FC = () => {
@@ -23,6 +24,11 @@ const AnimatedBackground: React.FC = () => {
       {animationType === "gravitySphere" && (
         <AnimationErrorBoundary>
           <GravitySphereAnimation />
+        </AnimationErrorBoundary>
+      )}
+      {animationType === "gameOfLife" && (
+        <AnimationErrorBoundary>
+          <GameOfLifeAnimation />
         </AnimationErrorBoundary>
       )}
     </div>
