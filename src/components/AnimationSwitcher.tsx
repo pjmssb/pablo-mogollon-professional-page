@@ -20,7 +20,7 @@ export const AnimationSwitcher = () => {
         <SelectItem value="maze">Maze</SelectItem>
         <SelectItem value="attractingSpheres">Attracting Spheres</SelectItem>
         <SelectItem value="gravitySphere">Gravity Sphere</SelectItem>
-        <SelectItem value="pacmanMaze">Pacman Maze</SelectItem>
+        <SelectItem value="gameOfLife">Game of Life</SelectItem>
       </SelectContent>
     </Select>
   );

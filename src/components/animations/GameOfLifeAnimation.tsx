@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 
 const CELL_SIZE = 10;
-const GRID_COLOR = 'rgba(128, 128, 128, 0.2)';
-const CELL_COLOR = 'rgba(100, 200, 255, 0.8)';
+// Increase grid contrast
+const GRID_COLOR = 'rgba(128, 128, 128, 0.3)';
+// Make cells more visible with higher opacity and brighter color
+const CELL_COLOR = 'rgba(100, 200, 255, 0.9)';
 
 // Well-known patterns
 const PATTERNS = {
@@ -100,25 +102,19 @@ export const GameOfLifeAnimation: React.FC = () => {
   };
 
   const draw = (ctx: CanvasRenderingContext2D, grid: boolean[][]) => {
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    // Set black background for more contrast
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     
-    // Draw grid
+    // Draw grid with thicker lines
     ctx.strokeStyle = GRID_COLOR;
-    for (let x = 0; x < ctx.canvas.width; x += CELL_SIZE) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, ctx.canvas.height);
-      ctx.stroke();
-    }
-    for (let y = 0; y < ctx.canvas.height; y += CELL_SIZE) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(ctx.canvas.width, y);
-      ctx.stroke();
-    }
+    ctx.lineWidth = 0.5;
     
-    // Draw cells
+    // Draw cells with glow effect for better visibility
     ctx.fillStyle = CELL_COLOR;
+    ctx.shadowColor = 'rgba(100, 200, 255, 0.5)';
+    ctx.shadowBlur = 5;
+    
     for (let y = 0; y < grid.length; y++) {
       for (let x = 0; x < grid[y].length; x++) {
         if (grid[y][x]) {
@@ -131,6 +127,9 @@ export const GameOfLifeAnimation: React.FC = () => {
         }
       }
     }
+    
+    // Reset shadow for next frame
+    ctx.shadowBlur = 0;
   };
 
   useEffect(() => {
