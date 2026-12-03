@@ -26,7 +26,12 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p dist
-          cp index.html dist/index.html
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            ! -name '.gitignore' \
+            ! -name 'dist' \
+            -exec cp -R {} dist/ \;
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
