@@ -1,46 +1,419 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A clean starting point for a new website." />
-    <title>New Website</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: system-ui, sans-serif;
-        color: #172033;
-        background: #f5f7fb;
-      }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Navidad! · Araña, el cangrejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b3121f;
+    --red-dark:#7a0c15;
+    --green:#0f5132;
+    --green-dark:#08331f;
+    --gold:#d4af37;
+    --cream:#fdf6e3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    height:100vh;
+    height:100dvh;
+    font-family:'Lora',Georgia,serif;
+    color:var(--cream);
+    background:
+      radial-gradient(ellipse at center, var(--green) 0%, var(--green-dark) 70%, #04180e 100%);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:clamp(10px, 2vh, 22px) 12px clamp(12px, 2.5vh, 26px);
+    gap:clamp(8px, 1.6vh, 16px);
+  }
 
-      body {
-        display: grid;
-        min-height: 100vh;
-        margin: 0;
-        place-items: center;
-      }
+  /* 1. Greeting at the top */
+  header{text-align:center; flex:0 0 auto}
+  h1{
+    font-family:'Mountains of Christmas',cursive;
+    font-size:clamp(2rem, 6.5vh, 4rem);
+    line-height:1.05;
+    color:var(--cream);
+    text-shadow:0 3px 0 var(--red-dark), 0 0 20px rgba(212,175,55,.6);
+  }
+  h1 .nombre{color:var(--gold); display:inline-block}
+  .sub{
+    margin-top:.2em;
+    font-style:italic;
+    font-size:clamp(.85rem, 2vh, 1.1rem);
+    color:#f3e6c4;
+  }
 
-      main {
-        max-width: 38rem;
-        padding: 2rem;
-        text-align: center;
-      }
+  /* 2. Links bar */
+  .links{
+    flex:0 0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:clamp(6px, 1vw, 12px);
+    padding:.5em .7em;
+    background:rgba(122,12,21,.85);
+    border:2px solid var(--gold);
+    border-radius:999px;
+    box-shadow:0 6px 20px rgba(0,0,0,.4);
+    max-width:96vw;
+  }
+  .links a{
+    display:block;
+    padding:.45em 1.1em;
+    border-radius:999px;
+    font-weight:600;
+    font-size:clamp(.8rem, 1.9vh, 1rem);
+    text-decoration:none;
+    color:var(--cream);
+    background:var(--green);
+    border:1.5px solid var(--gold);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .links a:hover,.links a:focus-visible{
+    background:var(--red);
+    transform:translateY(-2px);
+    outline:none;
+  }
 
-      h1 {
-        margin-bottom: 0.5rem;
-        font-size: clamp(2rem, 8vw, 4rem);
-      }
+  /* 3. A5 image (148 x 210, portrait) fills the remaining space */
+  .stage{
+    flex:1 1 auto;
+    min-height:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    container-type:size;
+  }
+  .card{
+    aspect-ratio:148/210;
+    height:min(100cqh - 14px, (100cqw - 14px) * 210 / 148);
+    border-radius:10px;
+    background:var(--red-dark) center/cover no-repeat;
+    border:6px solid var(--gold);
+    outline:3px solid var(--red);
+    outline-offset:4px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+    margin-top:7px;
+    opacity:0;
+    transition:opacity 1.2s ease;
+  }
+  .card.ready{opacity:1}
 
-      p {
-        color: #526078;
-        line-height: 1.6;
+  /* 4. Buttons under the image */
+  .controls{
+    flex:0 0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:clamp(8px, 1.5vw, 16px);
+  }
+  .controls button{
+    font:600 clamp(.8rem, 1.9vh, 1rem) 'Lora',Georgia,serif;
+    padding:.5em 1.2em;
+    border-radius:999px;
+    color:var(--red-dark);
+    background:var(--gold);
+    border:2px solid var(--cream);
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .controls button:hover,.controls button:focus-visible{
+    background:var(--cream);
+    transform:translateY(-2px);
+    outline:none;
+  }
+  .card{transition:opacity .6s ease}
+  .card.fading{opacity:.15}
+
+  /* Snow canvas covers the whole page, above everything, ignores clicks */
+  #snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+  }
+
+  /* Music toggle */
+  .music{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index:20;
+    width:46px;height:46px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    background:var(--red);
+    color:var(--cream);
+    font-size:1.25rem;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .music:hover{background:var(--red-dark)}
+  .hint{
+    position:fixed;
+    left:50%;
+    top:10px;
+    pointer-events:none;
+    transform:translateX(-50%);
+    z-index:20;
+    font-size:.85rem;
+    color:var(--cream);
+    background:rgba(0,0,0,.35);
+    padding:.35em .9em;
+    border-radius:999px;
+    transition:opacity .6s ease;
+  }
+  .hint.hidden{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>¡Feliz Navidad<span id="nombre"></span>!</h1>
+  <p class="sub">Te regalamos «Araña, el cangrejo»</p>
+</header>
+
+<nav class="links" aria-label="Versiones del libro">
+  <a id="link-pdf" href="#">📕 PDF</a>
+  <a id="link-epub" href="#">📗 EPUB</a>
+  <a id="link-amazon" href="#" target="_blank" rel="noopener">🛒 Amazon</a>
+  <a id="link-youtube" href="https://www.youtube.com/watch?v=moMROx7Pxjs" target="_blank" rel="noopener">▶️ YouTube</a>
+</nav>
+
+<div class="stage">
+  <div class="card" id="card" role="img" aria-label="Ilustración navideña"></div>
+</div>
+
+<div class="controls">
+  <button id="next-card" type="button">🎴 Cambiar tarjeta</button>
+  <button id="next-carol" type="button">🎵 Cambiar villancico</button>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="music" id="music" aria-label="Activar o silenciar música" title="Música">🔇</button>
+<div class="hint" id="hint">🎵 Toca la pantalla para escuchar villancicos</div>
+
+<audio id="carol" preload="auto"></audio>
+
+<script>
+/* ===================== CONFIGURACIÓN ===================== */
+const CONFIG = {
+  images: ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg"],
+  carols: ["carol1.mp3","carol2.mp3","carol3.mp3","carol4.mp3","carol5.mp3"],
+  links: {
+    pdf:     "./Araña_el_cangrejo.pdf",
+    epub:    "./Araña, el cangrejo.epub",
+    amazon:  "https://www.amazon.es/",          // ← pon aquí el enlace del libro
+    youtube: "https://youtu.be/moMROx7Pxjs"         // ← pon aquí el enlace del vídeo
+  },
+  volume: 0.5
+};
+/* ========================================================= */
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+/* --- Name from ?nombre=... (inserted as text, never as HTML) --- */
+(function(){
+  const raw = new URLSearchParams(location.search).get("nombre") || "";
+  const nombre = raw.replace(/["“”]/g, "").trim().slice(0, 40);
+  const el = document.getElementById("nombre");
+  if (nombre){
+    el.textContent = ", ";
+    const s = document.createElement("span");
+    s.className = "nombre";
+    s.textContent = nombre;
+    el.appendChild(s);
+    document.title = "¡Feliz Navidad, " + nombre + "!";
+  }
+})();
+
+/* --- Links --- */
+document.getElementById("link-pdf").href     = CONFIG.links.pdf;
+document.getElementById("link-pdf").setAttribute("download", "");
+document.getElementById("link-epub").href    = CONFIG.links.epub;
+document.getElementById("link-epub").setAttribute("download", "");
+document.getElementById("link-amazon").href  = CONFIG.links.amazon;
+document.getElementById("link-youtube").href = CONFIG.links.youtube;
+
+/* Pick a random item different from the current one */
+const pickOther = (arr, current) => {
+  const others = arr.filter(x => x !== current);
+  return pick(others.length ? others : arr);
+};
+
+/* --- Card image: random at start, "Cambiar tarjeta" shows another one --- */
+const cardCtl = (function(){
+  const card = document.getElementById("card");
+  let current = null;
+  function show(src){
+    const img = new Image();
+    card.classList.add("fading");
+    img.onload = img.onerror = () => {
+      if (img.naturalWidth) card.style.backgroundImage = `url("${src}")`;
+      current = src;
+      card.classList.add("ready");
+      card.classList.remove("fading");
+    };
+    img.src = src;
+  }
+  show(pick(CONFIG.images));
+  document.getElementById("next-card").addEventListener("click", () => show(pickOther(CONFIG.images, current)));
+})();
+
+/* --- Music: random carol; browsers block sound until the visitor interacts --- */
+(function(){
+  const audio = document.getElementById("carol");
+  const btn = document.getElementById("music");
+  const hint = document.getElementById("hint");
+  let current = pick(CONFIG.carols);
+  audio.src = current;
+  audio.volume = CONFIG.volume;
+
+  const setIcon = () => { btn.textContent = audio.paused ? "🔇" : "🔊"; };
+  const hideHint = () => hint.classList.add("hidden");
+  const playOther = () => {
+    current = pickOther(CONFIG.carols, current);
+    audio.src = current;
+    audio.play().catch(()=>{});
+  };
+
+  // When a carol ends, play a different one
+  audio.addEventListener("ended", playOther);
+  audio.addEventListener("play", () => { setIcon(); hideHint(); });
+  audio.addEventListener("pause", setIcon);
+
+  // "Cambiar villancico": jump to another carol and play it
+  const nextBtn = document.getElementById("next-carol");
+  nextBtn.addEventListener("click", playOther);
+
+  // Try autoplay; if blocked, start on the first interaction
+  audio.play().catch(() => {
+    const start = (e) => {
+      if (e && (e.target === btn || e.target === nextBtn)) return; // those buttons handle themselves
+      audio.play().catch(()=>{});
+      ["pointerdown","keydown","touchstart"].forEach(t => document.removeEventListener(t, start));
+    };
+    ["pointerdown","keydown","touchstart"].forEach(t => document.addEventListener(t, start));
+  });
+
+  btn.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+  });
+})();
+
+/* --- Snowflakes falling slowly from the top to the bottom of the screen --- */
+(function(){
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w, h, flakes = [];
+
+  // Pre-draw a few six-armed snowflake crystals as sprites
+  function crystal(size, variant){
+    const c = document.createElement("canvas");
+    const px = Math.ceil(size * dpr);
+    c.width = c.height = px;
+    const g = c.getContext("2d");
+    g.translate(px / 2, px / 2);
+    g.scale(dpr, dpr);
+    const r = size / 2 - 1;
+    g.strokeStyle = "rgba(255,255,255,0.95)";
+    g.lineCap = "round";
+    g.lineWidth = Math.max(1, size / 14);
+    g.shadowColor = "rgba(255,255,255,0.6)";
+    g.shadowBlur = size / 6;
+    for (let i = 0; i < 6; i++){
+      g.save();
+      g.rotate(i * Math.PI / 3);
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -r); g.stroke();
+      const b1 = variant === 0 ? [0.45, 0.28] : variant === 1 ? [0.6, 0.22] : [0.35, 0.32];
+      const b2 = variant === 2 ? [0.7, 0.18] : [0.78, 0.15];
+      for (const [pos, len] of [b1, b2]){
+        g.beginPath();
+        g.moveTo(0, -r * pos); g.lineTo(-r * len, -r * (pos + len));
+        g.moveTo(0, -r * pos); g.lineTo( r * len, -r * (pos + len));
+        g.stroke();
       }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>New website</h1>
-      <p>A clean starting point. Add your content and interactions here.</p>
-    </main>
-  </body>
+      g.restore();
+    }
+    g.beginPath(); g.arc(0, 0, size / 12, 0, Math.PI * 2);
+    g.fillStyle = "#fff"; g.fill();
+    return c;
+  }
+  const SIZES = [12, 16, 20, 26, 32];
+  const sprites = SIZES.map((s, i) => crystal(s, i % 3));
+
+  function newFlake(anywhere){
+    const isCrystal = Math.random() < 0.55;
+    const k = Math.floor(Math.random() * SIZES.length);
+    const size = isCrystal ? SIZES[k] : Math.random() * 3 + 1.5;
+    const depth = size / 32;                      // bigger = closer = a bit faster
+    return {
+      crystal: isCrystal, k, size,
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : -size - Math.random() * 60,
+      vy: (18 + Math.random() * 22) * (0.7 + depth) * (reduced ? 0.5 : 1),  // px per second: slow
+      sway: 12 + Math.random() * 22,
+      swaySpeed: 0.3 + Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.6,
+      alpha: 0.55 + Math.random() * 0.45,
+      x0: 0
+    };
+  }
+
+  function resize(){
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(reduced ? 50 : 110, (w * h) / 11000));
+    flakes = Array.from({length: count}, () => { const f = newFlake(true); f.x0 = f.x; return f; });
+  }
+
+  let last = performance.now();
+  function tick(now){
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes){
+      f.y += f.vy * dt;
+      f.phase += f.swaySpeed * dt;
+      f.rot += f.vrot * dt;
+      f.x = f.x0 + Math.sin(f.phase) * f.sway;
+      if (f.y > h + f.size){ Object.assign(f, newFlake(false)); f.x0 = f.x; }
+      ctx.globalAlpha = f.alpha;
+      if (f.crystal){
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.drawImage(sprites[f.k], -f.size / 2, -f.size / 2, f.size, f.size);
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.size / 2, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
 </html>
