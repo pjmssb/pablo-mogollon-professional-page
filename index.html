@@ -239,7 +239,6 @@ document.getElementById("link-pdf").href     = CONFIG.links.pdf;
 document.getElementById("link-pdf").setAttribute("download", "");
 document.getElementById("link-epub").href    = CONFIG.links.epub;
 document.getElementById("link-epub").setAttribute("download", "");
-document.getElementById("link-amazon").href  = CONFIG.links.amazon;
 document.getElementById("link-youtube").href = CONFIG.links.youtube;
 
 /* Pick a random item different from the current one */
@@ -255,11 +254,16 @@ const cardCtl = (function(){
   function show(src){
     const img = new Image();
     card.classList.add("fading");
-    img.onload = img.onerror = () => {
-      if (img.naturalWidth) card.style.backgroundImage = `url("${src}")`;
+    img.onload = () => {
+      if (!img.naturalWidth) return;
+      card.style.backgroundImage = `url("${encodeURI(src)}")`;
       current = src;
       card.classList.add("ready");
       card.classList.remove("fading");
+    };
+    img.onerror = () => {
+      card.classList.remove("fading");
+      card.setAttribute("aria-label", "No se pudo cargar la ilustración");
     };
     img.src = src;
   }
